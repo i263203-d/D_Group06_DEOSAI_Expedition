@@ -999,3 +999,8 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 .footer-deosai .text-muted {
   color: #CBD5E1 !important;
 }
+/* Fix white-on-white badge text inside inner page banners */
+.inner-page-header .badge.bg-light,
+.inner-page-header .badge.bg-white {
+  color: #0F172A !important;
+}
