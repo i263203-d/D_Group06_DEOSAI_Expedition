@@ -993,3 +993,9 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
     transform: translate(190px, 30px) rotate(15deg) scale(0.75);
   }
 }
+.footer-clean p,
+.footer-clean .text-muted,
+.footer-deosai p,
+.footer-deosai .text-muted {
+  color: #CBD5E1 !important;
+}
