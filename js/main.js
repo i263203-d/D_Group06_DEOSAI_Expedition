@@ -1,13 +1,12 @@
 /**
  * DEOSAI EXPEDITIONS - Master Interactive Engine
- * Featuring:
- * 1. GoWander Arched Curved Destination Carousel
- * 2. Background Crossfade & Headline Synchronization
- * 3. Dual-Currency Switcher (PKR ₨ ⇄ USD $)
- * 4. High-Contrast Trip Cost Calculator
- * 5. Destinations Live Filter & Quick View Sticky Note Popup
- * 6. Skardu Travel Modes, Swat Seasonal Tabs & Fairy Meadows Trek Planner
- * 7. Interactive Traveler Reviews System (Filter, Helpful Votes, Star Rating & Modal)
+ * Cumulative Implementation for All 4 Members:
+ * 1. GoWander Arched Curved Destination Carousel & Dual-Currency Switcher
+ * 2. Destinations Search/Filter & Yellow Quick View Sticky Note Popup
+ * 3. Skardu Travel Modes, Swat Seasonal Tabs & Fairy Meadows 4-State Trek Planner
+ * 4. Traveler Reviews System (Filter, Helpful Votes, Star Modal & Bottom CTA)
+ * 5. Member 3 (Ali Abbas): Chitral Permit Modal, Tour Packages Search/Range/Save, & 5-State Custom Trip Planner
+ * 6. Member 4 (M. Nuaman Nazir): Blog Search/Load More, Travel Tips Safety FAQ, & 4-State Contact/Booking Form
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,6 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSwatSeasonTabs();
   initFairyMeadowsPacking();
   initTrekPlanner();
+  initChitralPermitModal();
+  initBlogStories();
 });
 
 /* ==========================================================================
@@ -99,9 +100,7 @@ function initArchedHeroCarousel() {
       const targetIndex = parseInt(card.dataset.index, 10);
       if (targetIndex === activeIndex) {
         const dest = DESTINATIONS[targetIndex];
-        if (dest && dest.link) {
-          window.location.href = dest.link;
-        }
+        if (dest && dest.link) window.location.href = dest.link;
       } else {
         setActiveDestination(targetIndex);
       }
@@ -124,16 +123,8 @@ function initArchedHeroCarousel() {
   }
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      setActiveDestination((activeIndex + 1) % TOTAL);
-    } else if (e.key === 'ArrowLeft') {
-      setActiveDestination((activeIndex - 1 + TOTAL) % TOTAL);
-    } else if (e.key === 'Enter') {
-      const dest = DESTINATIONS[activeIndex];
-      if (dest && dest.link) {
-        window.location.href = dest.link;
-      }
-    }
+    if (e.key === 'ArrowRight') setActiveDestination((activeIndex + 1) % TOTAL);
+    else if (e.key === 'ArrowLeft') setActiveDestination((activeIndex - 1 + TOTAL) % TOTAL);
   });
 
   const track = document.querySelector('.arched-carousel-wrapper');
@@ -146,15 +137,10 @@ function initArchedHeroCarousel() {
     }, { passive: true });
 
     track.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].clientX;
-      const diff = touchStartX - touchEndX;
+      const diff = touchStartX - e.changedTouches[0].clientX;
       const timeDiff = Date.now() - touchStartTime;
       if (Math.abs(diff) > 35 && timeDiff < 600) {
-        if (diff > 0) {
-          setActiveDestination((activeIndex + 1) % TOTAL);
-        } else {
-          setActiveDestination((activeIndex - 1 + TOTAL) % TOTAL);
-        }
+        setActiveDestination(diff > 0 ? (activeIndex + 1) % TOTAL : (activeIndex - 1 + TOTAL) % TOTAL);
       }
     });
   }
@@ -181,36 +167,24 @@ function setActiveDestination(newIndex) {
     if (delta > 2) delta -= TOTAL;
 
     card.className = 'curved-card';
-
-    if (delta === 0) {
-      card.classList.add('slot-center');
-    } else if (delta === -1) {
-      card.classList.add('slot-left');
-    } else if (delta === -2) {
-      card.classList.add('slot-far-left');
-    } else if (delta === 1) {
-      card.classList.add('slot-right');
-    } else if (delta === 2) {
-      card.classList.add('slot-far-right');
-    } else {
-      card.classList.add('slot-hidden');
-    }
+    if (delta === 0) card.classList.add('slot-center');
+    else if (delta === -1) card.classList.add('slot-left');
+    else if (delta === -2) card.classList.add('slot-far-left');
+    else if (delta === 1) card.classList.add('slot-right');
+    else if (delta === 2) card.classList.add('slot-far-right');
+    else card.classList.add('slot-hidden');
   });
 
-  bgLayers.forEach((layer, i) => {
-    layer.classList.toggle('is-active', i === newIndex);
-  });
+  bgLayers.forEach((layer, i) => layer.classList.toggle('is-active', i === newIndex));
 
   if (titleEl && descEl && ctaBtn) {
     titleEl.style.opacity = '0';
     titleEl.style.transform = 'translateY(15px)';
-    
     setTimeout(() => {
       titleEl.textContent = data.title;
       descEl.textContent = data.subtitle;
       ctaBtn.href = data.link;
       ctaBtn.textContent = `Explore ${data.title} →`;
-
       titleEl.style.opacity = '1';
       titleEl.style.transform = 'translateY(0)';
     }, 200);
@@ -231,7 +205,6 @@ const PKR_RATE = 280;
 function initCurrencySwitcher() {
   const btnPKR = document.getElementById('curr-pkr');
   const btnUSD = document.getElementById('curr-usd');
-
   if (!btnPKR || !btnUSD) return;
 
   btnPKR.addEventListener('click', () => setCurrency('PKR'));
@@ -240,7 +213,6 @@ function initCurrencySwitcher() {
 
 function setCurrency(curr) {
   currentCurrency = curr;
-
   const btnPKR = document.getElementById('curr-pkr');
   const btnUSD = document.getElementById('curr-usd');
   if (btnPKR && btnUSD) {
@@ -258,21 +230,13 @@ function setCurrency(curr) {
     }
   });
 
-  if (typeof recalcEstimator === 'function') {
-    recalcEstimator();
-  }
+  if (typeof recalcEstimator === 'function') recalcEstimator();
 }
 
 /* ==========================================================================
-   3. Trip Cost Estimator
+   3. Home Trip Cost Estimator
    ========================================================================== */
-let estState = {
-  days: 7,
-  guests: 4,
-  vehicle: 'prado',
-  tier: 'boutique'
-};
-
+let estState = { days: 7, guests: 4, vehicle: 'prado', tier: 'boutique' };
 const VEHICLE_PRICES = { corolla: 14000, prado: 26000, hiace: 22000 };
 const HOTEL_PRICES = { alpine: 6500, boutique: 14500, luxury: 28000 };
 
@@ -281,7 +245,6 @@ function initTripCalculator() {
   const guestsSlider = document.getElementById('est-guests-slider');
   const daysLabel = document.getElementById('est-days-label');
   const guestsLabel = document.getElementById('est-guests-label');
-
   if (!daysSlider || !guestsSlider) return;
 
   daysSlider.addEventListener('input', (e) => {
@@ -321,7 +284,6 @@ function recalcEstimator() {
   const vehicleCost = estState.days * VEHICLE_PRICES[estState.vehicle];
   const hotelCost = estState.days * estState.guests * HOTEL_PRICES[estState.tier];
   const logistics = estState.days * 4500;
-
   const totalPKR = vehicleCost + hotelCost + logistics;
   const perPersonPKR = Math.round(totalPKR / estState.guests);
 
@@ -344,7 +306,6 @@ function recalcEstimator() {
   if (waBtn) {
     const vNames = { corolla: 'Sedan Corolla', prado: 'Toyota Prado 4x4', hiace: 'Grand Cabin HiAce' };
     const tNames = { alpine: 'Standard Lodges', boutique: 'Boutique Resorts', luxury: 'Heritage Forts' };
-
     const text = encodeURIComponent(
       `Salam DEOSAI Expeditions! I configured this trip on your website:\n\n` +
       `• Duration: ${estState.days} Days\n` +
@@ -362,42 +323,150 @@ function initNavbarScroll() {
   const nav = document.querySelector('.navbar-alpine');
   if (!nav) return;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+    nav.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
 }
 
 /* ==========================================================================
-   4. Tour Packages Filter Pills (pages/packages.html)
+   4. Tour Packages Search, Filter, Range & Saved Packages (Member 3)
    ========================================================================== */
 function initTourFilters() {
-  const pills = document.querySelectorAll('.tour-filter-pill');
   const items = document.querySelectorAll('.tour-filter-item');
-  if (!pills.length || !items.length) return;
+  if (!items.length) return;
+
+  const searchInput = document.getElementById('pkg-search-input');
+  const categorySelect = document.getElementById('pkg-category-select');
+  const rangeSelect = document.getElementById('pkg-range-select');
+  const pills = document.querySelectorAll('.tour-filter-pill');
+  const countEl = document.getElementById('pkg-results-count');
+  const emptyEl = document.getElementById('pkg-empty-state');
+  const savedListEl = document.getElementById('saved-packages-list');
+  const savedCountEl = document.getElementById('saved-packages-count');
+  const clearSavedBtn = document.getElementById('clear-saved-pkgs-btn');
+
+  let activeCategory = 'all';
+
+  function getSavedPackages() {
+    try {
+      return JSON.parse(localStorage.getItem('deosai_saved_packages') || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function renderSavedPackages() {
+    const saved = getSavedPackages();
+    if (savedCountEl) savedCountEl.textContent = saved.length;
+    document.querySelectorAll('.save-pkg-btn').forEach(btn => {
+      const isSaved = saved.some(p => p.id === btn.dataset.pkgId);
+      btn.classList.toggle('saved', isSaved);
+      btn.innerHTML = isSaved ? '<i class="bi bi-bookmark-fill"></i>' : '<i class="bi bi-bookmark"></i>';
+    });
+
+    if (!savedListEl) return;
+    if (saved.length === 0) {
+      savedListEl.innerHTML = '<span class="small text-muted">No packages saved yet. Click the bookmark icon on any tour card to save it here.</span>';
+      if (clearSavedBtn) clearSavedBtn.classList.add('d-none');
+      return;
+    }
+
+    if (clearSavedBtn) clearSavedBtn.classList.remove('d-none');
+    savedListEl.innerHTML = saved.map(p => `
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-light border">
+        <span class="small fw-bold text-dark">${escapeHTML(p.title)}</span>
+        <span class="font-mono small text-pine fw-bold">₨ ${Number(p.price).toLocaleString('en-PK')}</span>
+        <a href="contact.html?tour=${encodeURIComponent(p.title)}" class="btn btn-pine btn-sm py-0 px-2">Book</a>
+      </div>
+    `).join('');
+  }
+
+  function filterPackages() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const range = rangeSelect?.value || 'all';
+    let visible = 0;
+
+    items.forEach(item => {
+      const title = (item.dataset.title || item.textContent || '').toLowerCase();
+      const cat = (item.dataset.category || '').toLowerCase();
+      const price = parseInt(item.dataset.price || '0', 10);
+
+      const matchCat = activeCategory === 'all' || cat === activeCategory;
+      const matchQuery = !query || title.includes(query) || cat.includes(query);
+      let matchRange = true;
+      if (range === 'under60') matchRange = price < 60000;
+      else if (range === '60to100') matchRange = price >= 60000 && price <= 100000;
+      else if (range === 'over100') matchRange = price > 100000;
+
+      const show = matchCat && matchQuery && matchRange;
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    if (countEl) countEl.textContent = `Showing ${visible} ${visible === 1 ? 'package' : 'packages'}`;
+    if (emptyEl) emptyEl.classList.toggle('d-none', visible > 0);
+  }
 
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
-      const filter = pill.dataset.filter;
+      activeCategory = pill.dataset.filter || 'all';
       pills.forEach(p => {
         p.classList.remove('active', 'btn-pine');
         p.classList.add('btn-pine-outline');
       });
       pill.classList.add('active', 'btn-pine');
       pill.classList.remove('btn-pine-outline');
-
-      items.forEach(item => {
-        const match = filter === 'all' || item.dataset.category === filter;
-        item.style.display = match ? '' : 'none';
-      });
+      if (categorySelect) categorySelect.value = activeCategory;
+      filterPackages();
     });
   });
+
+  if (categorySelect) {
+    categorySelect.addEventListener('change', () => {
+      activeCategory = categorySelect.value;
+      pills.forEach(p => {
+        const isMatch = p.dataset.filter === activeCategory;
+        p.classList.toggle('active', isMatch);
+        p.classList.toggle('btn-pine', isMatch);
+        p.classList.toggle('btn-pine-outline', !isMatch);
+      });
+      filterPackages();
+    });
+  }
+
+  if (searchInput) searchInput.addEventListener('input', filterPackages);
+  if (rangeSelect) rangeSelect.addEventListener('change', filterPackages);
+
+  document.querySelectorAll('.save-pkg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const saved = getSavedPackages();
+      const idx = saved.findIndex(p => p.id === btn.dataset.pkgId);
+      if (idx >= 0) {
+        saved.splice(idx, 1);
+      } else {
+        saved.push({
+          id: btn.dataset.pkgId,
+          title: btn.dataset.pkgTitle,
+          price: btn.dataset.pkgPrice
+        });
+      }
+      localStorage.setItem('deosai_saved_packages', JSON.stringify(saved));
+      renderSavedPackages();
+    });
+  });
+
+  if (clearSavedBtn) {
+    clearSavedBtn.addEventListener('click', () => {
+      localStorage.removeItem('deosai_saved_packages');
+      renderSavedPackages();
+    });
+  }
+
+  renderSavedPackages();
+  filterPackages();
 }
 
 /* ==========================================================================
-   5. Booking & WhatsApp Pre-fill Engine (pages/contact.html)
+   5. Contact & Booking 4-State Functional Form (Member 4)
    ========================================================================== */
 function initBookingPage() {
   const form = document.getElementById('booking-inquiry-form');
@@ -409,98 +478,329 @@ function initBookingPage() {
 
   const banner = document.getElementById('selected-tour-banner');
   const bannerTitle = document.getElementById('selected-tour-name');
-  const subjectEl = document.getElementById('booking-subject');
-  const messageEl = document.getElementById('booking-message');
-  const waBtn = document.getElementById('whatsapp-booking-btn');
+  const nameInput = document.getElementById('booking-name');
+  const phoneInput = document.getElementById('booking-phone');
+  const phoneError = document.getElementById('booking-phone-error');
+  const destSelect = document.getElementById('booking-destination');
+  const guestsInput = document.getElementById('booking-travellers');
+  const daysInput = document.getElementById('booking-days');
+  const liveCostEl = document.getElementById('booking-live-cost');
+  const formCard = document.getElementById('booking-form-card');
+  const successCard = document.getElementById('booking-success-card');
+  const successWaBtn = document.getElementById('booking-success-wa');
+  const sendAnotherBtn = document.getElementById('booking-reset-btn');
+  const topWaBtn = document.getElementById('whatsapp-booking-btn');
 
-  if (tour) {
-    if (banner && bannerTitle) {
-      bannerTitle.textContent = tour;
-      banner.classList.remove('d-none');
+  const DEST_BASE_RATES = {
+    'Hunza Valley': 42500,
+    'Skardu & Baltistan': 52000,
+    'Fairy Meadows': 38000,
+    'Swat & Kalam': 29000,
+    'Chitral & Kalash': 44000
+  };
+
+  if (tour && banner && bannerTitle) {
+    bannerTitle.textContent = tour;
+    banner.classList.remove('d-none');
+    if (destSelect) {
+      Array.from(destSelect.options).forEach(opt => {
+        if (tour.toLowerCase().includes(opt.value.toLowerCase().split(' ')[0])) {
+          opt.selected = true;
+        }
+      });
     }
-    if (subjectEl) {
-      const customOpt = document.createElement('option');
-      customOpt.value = `Booking: ${tour}`;
-      customOpt.textContent = `Booking: ${tour}`;
-      customOpt.selected = true;
-      subjectEl.prepend(customOpt);
+  }
+
+  function updateBookingEstimate() {
+    const dest = destSelect?.value || 'Hunza Valley';
+    const travellers = Math.max(1, parseInt(guestsInput?.value || '2', 10));
+    const days = Math.max(1, parseInt(daysInput?.value || '5', 10));
+    const basePerPerson = DEST_BASE_RATES[dest] || 42500;
+    const totalPKR = Math.round(basePerPerson * travellers * (days / 5));
+
+    if (liveCostEl) {
+      liveCostEl.textContent = `PKR ${totalPKR.toLocaleString('en-PK')}`;
     }
-    if (messageEl && !messageEl.value.trim()) {
-      messageEl.value = plan
-        ? `I would like to book / finalize my ${tour}:\n${plan}`
-        : `I would like to book the "${tour}" package. Please share available dates, group rates, and confirmation steps.`;
-    }
-    if (waBtn) {
-      const waText = encodeURIComponent(
-        `Salam DEOSAI Expeditions! I want to book: ${tour}.${plan ? '\n\n' + plan : ''}`
-      );
-      waBtn.href = `https://wa.me/923000000000?text=${waText}`;
-    }
+    return { dest, travellers, days, totalPKR };
+  }
+
+  if (destSelect) destSelect.addEventListener('change', updateBookingEstimate);
+  if (guestsInput) guestsInput.addEventListener('input', updateBookingEstimate);
+  if (daysInput) daysInput.addEventListener('input', updateBookingEstimate);
+  updateBookingEstimate();
+
+  if (topWaBtn && tour) {
+    topWaBtn.href = `https://wa.me/923000000000?text=${encodeURIComponent(`Salam DEOSAI Expeditions! I want to inquire about: ${tour}${plan ? '\n\n' + plan : ''}`)}`;
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = (document.getElementById('booking-name')?.value || '').trim();
-    const email = (document.getElementById('booking-email')?.value || '').trim();
-    const phone = (document.getElementById('booking-phone')?.value || '').trim();
-    const subject = (subjectEl?.value || 'Tour Booking').trim();
-    const message = (messageEl?.value || '').trim();
+    let isValid = true;
 
-    const waSummary = encodeURIComponent(
+    const nameVal = (nameInput?.value || '').trim();
+    const phoneRaw = (phoneInput?.value || '').trim();
+    const digitsOnly = phoneRaw.replace(/\D/g, '');
+    const destVal = (destSelect?.value || '').trim();
+
+    if (!nameVal) {
+      nameInput.classList.add('is-invalid');
+      isValid = false;
+    } else {
+      nameInput.classList.remove('is-invalid');
+    }
+
+    // State 2: Error if phone number doesn't have at least 10-11 digits
+    if (digitsOnly.length < 10 || digitsOnly.length > 13) {
+      phoneInput.classList.add('is-invalid');
+      if (phoneError) phoneError.style.display = 'block';
+      isValid = false;
+    } else {
+      phoneInput.classList.remove('is-invalid');
+      if (phoneError) phoneError.style.display = 'none';
+    }
+
+    if (!destVal) {
+      destSelect.classList.add('is-invalid');
+      isValid = false;
+    } else {
+      destSelect.classList.remove('is-invalid');
+    }
+
+    if (!isValid) return;
+
+    const est = updateBookingEstimate();
+    const waText = encodeURIComponent(
       `Salam DEOSAI Expeditions!\n\n` +
-      `• Name: ${name}\n` +
-      `• Phone: ${phone}\n` +
-      `• Email: ${email}\n` +
-      `• Tour / Subject: ${subject}\n` +
-      `• Details: ${message}`
+      `• Full Name: ${nameVal}\n` +
+      `• Phone: ${phoneRaw}\n` +
+      `• Destination: ${est.dest}\n` +
+      `• Travellers: ${est.travellers} (${est.days} Days)\n` +
+      `• Estimated Cost: PKR ${est.totalPKR.toLocaleString('en-PK')}` +
+      (plan ? `\n• Custom Plan:\n${plan}` : '')
     );
-    const waUrl = `https://wa.me/923000000000?text=${waSummary}`;
 
-    const statusBox = document.getElementById('booking-confirmation');
-    const statusWa = document.getElementById('booking-confirm-wa');
-    if (statusBox && statusWa) {
-      statusWa.href = waUrl;
-      statusBox.classList.remove('d-none');
-      statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (successWaBtn) successWaBtn.href = `https://wa.me/923000000000?text=${waText}`;
+    if (formCard && successCard) {
+      formCard.classList.add('d-none');
+      successCard.classList.remove('d-none');
+      successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
+
+  if (sendAnotherBtn) {
+    sendAnotherBtn.addEventListener('click', () => {
+      form.reset();
+      updateBookingEstimate();
+      if (successCard && formCard) {
+        successCard.classList.add('d-none');
+        formCard.classList.remove('d-none');
+      }
+    });
+  }
 }
 
 /* ==========================================================================
-   6. Custom Trip Planner Forwarder (pages/planner.html)
+   6. Custom Trip Planner — 5-State Vertical Prototype (Member 3: Ali Abbas)
+   States: 1. Empty Form -> 2. Active Selection & Live Calc -> 3. Error ->
+           4. Confirmation Popup -> 5. Saved Status (After Reload)
    ========================================================================== */
 function initPlannerForm() {
   const form = document.getElementById('custom-planner-form');
   if (!form) return;
 
+  const valleyCheckboxes = form.querySelectorAll('input[name="valleys"]');
+  const monthSelect = document.getElementById('plan-month');
+  const durationSelect = document.getElementById('plan-duration');
+  const guestsInput = document.getElementById('plan-guests');
+  const vehicleSelect = document.getElementById('plan-vehicle');
+  const tierSelect = document.getElementById('plan-tier');
+  const notesInput = document.getElementById('plan-notes');
+
+  const liveCostDisplay = document.getElementById('planner-live-cost');
+  const liveMetaDisplay = document.getElementById('planner-live-meta');
+  const detailsModalBtn = document.getElementById('planner-details-btn');
+  const breakdownBody = document.getElementById('planner-breakdown-body');
+
+  const stateErrorBox = document.getElementById('planner-state-error');
+  const errorMsgEl = document.getElementById('planner-error-msg');
+  const tryAgainBtn = document.getElementById('planner-try-again-btn');
+
+  const confirmBackdrop = document.getElementById('planner-confirm-backdrop');
+  const confirmCostEl = document.getElementById('planner-confirm-cost');
+  const confirmSummaryEl = document.getElementById('planner-confirm-summary');
+  const confirmWaBtn = document.getElementById('planner-confirm-wa');
+  const confirmCloseBtn = document.getElementById('planner-confirm-close');
+
+  const savedBanner = document.getElementById('planner-saved-status-banner');
+  const savedBannerText = document.getElementById('planner-saved-status-text');
+  const clearSavedPlanBtn = document.getElementById('planner-clear-saved-btn');
+
+  const V_RATES = { 'Toyota Prado 4x4': 26000, 'Sedan Corolla': 14000, 'Grand Cabin HiAce': 22000 };
+  const T_RATES = { 'Boutique Resorts': 14500, 'Standard Lodges': 6500, 'Heritage Forts': 28000 };
+
+  function computePlannerCost() {
+    const selectedValleys = Array.from(valleyCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+    const daysMatch = (durationSelect?.value || '7 Days').match(/\d+/);
+    const days = daysMatch ? parseInt(daysMatch[0], 10) : 7;
+    const guests = Math.max(1, parseInt(guestsInput?.value || '2', 10));
+    const vehicle = vehicleSelect?.value || 'Toyota Prado 4x4';
+    const tier = tierSelect?.value || 'Boutique Resorts';
+
+    const vDaily = V_RATES[vehicle] || 26000;
+    const tDaily = T_RATES[tier] || 14500;
+    const transportTotal = days * vDaily;
+    const stayTotal = days * guests * tDaily;
+    const permitsAndGuide = days * 4500 + (selectedValleys.length * 2500);
+    const totalPKR = transportTotal + stayTotal + permitsAndGuide;
+
+    if (liveCostDisplay) {
+      liveCostDisplay.textContent = `PKR ${totalPKR.toLocaleString('en-PK')}`;
+    }
+    if (liveMetaDisplay) {
+      const vText = selectedValleys.length ? selectedValleys.join(', ') : 'Select at least 1 valley';
+      liveMetaDisplay.textContent = `${days} Days • ${guests} Guests • ${vText}`;
+    }
+    if (breakdownBody) {
+      breakdownBody.innerHTML = `
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span>Transport (${vehicle} × ${days}d)</span>
+          <strong class="font-mono">PKR ${transportTotal.toLocaleString('en-PK')}</strong>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span>Accommodation (${tier} × ${guests} guests)</span>
+          <strong class="font-mono">PKR ${stayTotal.toLocaleString('en-PK')}</strong>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom">
+          <span>Permits, Fuel & Local Guide</span>
+          <strong class="font-mono">PKR ${permitsAndGuide.toLocaleString('en-PK')}</strong>
+        </div>
+        <div class="d-flex justify-content-between pt-3 fs-5">
+          <strong>Total Estimate</strong>
+          <strong class="font-mono text-pine">PKR ${totalPKR.toLocaleString('en-PK')}</strong>
+        </div>
+      `;
+    }
+
+    return { selectedValleys, days, guests, vehicle, tier, totalPKR };
+  }
+
+  // State 5: Saved Status (After Reload) from localStorage
+  function checkSavedPlanOnLoad() {
+    try {
+      const savedRaw = localStorage.getItem('deosai_saved_trip_plan');
+      if (!savedRaw || !savedBanner) return;
+      const saved = JSON.parse(savedRaw);
+      savedBanner.classList.remove('d-none');
+      if (savedBannerText) {
+        savedBannerText.textContent = `Saved Trip Request: ${saved.valleys} (${saved.duration}, ${saved.guests} Guests, ${saved.month}) — Estimated Cost: PKR ${Number(saved.totalPKR).toLocaleString('en-PK')}`;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  valleyCheckboxes.forEach(cb => cb.addEventListener('change', computePlannerCost));
+  if (durationSelect) durationSelect.addEventListener('change', computePlannerCost);
+  if (guestsInput) guestsInput.addEventListener('input', computePlannerCost);
+  if (vehicleSelect) vehicleSelect.addEventListener('change', computePlannerCost);
+  if (tierSelect) tierSelect.addEventListener('change', computePlannerCost);
+
+  if (detailsModalBtn) {
+    detailsModalBtn.addEventListener('click', () => {
+      computePlannerCost();
+      const modalEl = document.getElementById('plannerDetailsModal');
+      if (modalEl && typeof bootstrap !== 'undefined') {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+    });
+  }
+
+  if (tryAgainBtn) {
+    tryAgainBtn.addEventListener('click', () => {
+      if (stateErrorBox) stateErrorBox.classList.add('d-none');
+      if (monthSelect) monthSelect.focus();
+    });
+  }
+
+  if (clearSavedPlanBtn) {
+    clearSavedPlanBtn.addEventListener('click', () => {
+      localStorage.removeItem('deosai_saved_trip_plan');
+      if (savedBanner) savedBanner.classList.add('d-none');
+    });
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const valleys = Array.from(form.querySelectorAll('input[name="valleys"]:checked'))
-      .map(cb => cb.value)
-      .join(', ') || 'Northern Pakistan';
-    const month = form.querySelector('#plan-month')?.value || '';
-    const duration = form.querySelector('#plan-duration')?.value || '';
-    const guests = form.querySelector('#plan-guests')?.value || '4';
-    const vehicle = form.querySelector('#plan-vehicle')?.value || '';
-    const tier = form.querySelector('#plan-tier')?.value || '';
-    const notes = (form.querySelector('#plan-notes')?.value || '').trim();
+    const calc = computePlannerCost();
+    const month = (monthSelect?.value || '').trim();
 
-    const planSummary =
-      `Valleys: ${valleys}\n` +
-      `Month: ${month}\n` +
-      `Duration: ${duration}\n` +
-      `Guests: ${guests}\n` +
-      `Vehicle: ${vehicle}\n` +
-      `Hotel Tier: ${tier}` +
-      (notes ? `\nNotes: ${notes}` : '');
+    // State 3: Validation Error State
+    if (calc.selectedValleys.length === 0 || !month || calc.guests < 1) {
+      if (stateErrorBox) {
+        stateErrorBox.classList.remove('d-none');
+        if (errorMsgEl) {
+          errorMsgEl.textContent = calc.selectedValleys.length === 0
+            ? 'Please select at least one destination valley before submitting.'
+            : 'Please select your travel month and number of guests.';
+        }
+        stateErrorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      return;
+    }
 
-    const target = `contact.html?tour=${encodeURIComponent('Custom Trip Plan (' + duration + ')')}&plan=${encodeURIComponent(planSummary)}`;
-    window.location.href = target;
+    if (stateErrorBox) stateErrorBox.classList.add('d-none');
+
+    const savedPayload = {
+      valleys: calc.selectedValleys.join(', '),
+      month,
+      duration: durationSelect?.value || `${calc.days} Days`,
+      guests: calc.guests,
+      vehicle: calc.vehicle,
+      tier: calc.tier,
+      notes: (notesInput?.value || '').trim(),
+      totalPKR: calc.totalPKR,
+      savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem('deosai_saved_trip_plan', JSON.stringify(savedPayload));
+    checkSavedPlanOnLoad();
+
+    // State 4: Confirmation / Success Popup
+    if (confirmCostEl) {
+      confirmCostEl.textContent = `PKR ${calc.totalPKR.toLocaleString('en-PK')}`;
+    }
+    if (confirmSummaryEl) {
+      confirmSummaryEl.textContent = `${savedPayload.valleys} • ${savedPayload.duration} • ${savedPayload.guests} Guests (${savedPayload.month})`;
+    }
+    if (confirmWaBtn) {
+      const waMsg = encodeURIComponent(
+        `Salam DEOSAI Expeditions! I submitted a Custom Trip Request:\n` +
+        `• Valleys: ${savedPayload.valleys}\n` +
+        `• Month: ${savedPayload.month}\n` +
+        `• Duration: ${savedPayload.duration}\n` +
+        `• Guests: ${savedPayload.guests}\n` +
+        `• Vehicle: ${savedPayload.vehicle}\n` +
+        `• Hotel Tier: ${savedPayload.tier}\n` +
+        `• Estimated Cost: PKR ${calc.totalPKR.toLocaleString('en-PK')}`
+      );
+      confirmWaBtn.href = `https://wa.me/923000000000?text=${waMsg}`;
+    }
+    if (confirmBackdrop) confirmBackdrop.classList.remove('d-none');
   });
+
+  if (confirmCloseBtn && confirmBackdrop) {
+    confirmCloseBtn.addEventListener('click', () => confirmBackdrop.classList.add('d-none'));
+    confirmBackdrop.addEventListener('click', (e) => {
+      if (e.target === confirmBackdrop) confirmBackdrop.classList.add('d-none');
+    });
+  }
+
+  computePlannerCost();
+  checkSavedPlanOnLoad();
 }
 
 /* ==========================================================================
-   7. Destinations Filter & Quick View Sticky Note Popup (pages/destinations.html)
+   7. Destinations Filter & Quick View Sticky Note Popup (Member 1)
    ========================================================================== */
 function initDestinationFilter() {
   const searchInput = document.getElementById('dest-search-input');
@@ -513,7 +813,6 @@ function initDestinationFilter() {
   const resetBtn = document.getElementById('dest-reset-btn');
   const suggestBtns = document.querySelectorAll('.quick-suggest-btn');
 
-  // Quick View Modal Elements
   const modalBackdrop = document.getElementById('dest-quickview-backdrop');
   const closeModalBtn = document.getElementById('qv-close-btn');
   const qvTitle = document.getElementById('qv-title');
@@ -570,11 +869,9 @@ function initDestinationFilter() {
         : `No destinations found in this category. Try <strong>Hunza</strong> or <strong>Skardu</strong>.`;
     } else {
       emptyState.classList.add('d-none');
-      if (activeCategory === 'all' && query === '') {
-        resultsCount.textContent = `Showing all ${visibleCount} destinations`;
-      } else {
-        resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'result' : 'results'} found`;
-      }
+      resultsCount.textContent = activeCategory === 'all' && query === ''
+        ? `Showing all ${visibleCount} destinations`
+        : `${visibleCount} ${visibleCount === 1 ? 'result' : 'results'} found`;
     }
   }
 
@@ -600,7 +897,6 @@ function initDestinationFilter() {
   }
 
   searchInput.addEventListener('input', applyFilters);
-
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
     searchInput.focus();
@@ -747,7 +1043,6 @@ function initReviewForm() {
 
   let selectedRating = 0;
 
-  // Rating filter pills
   filterChips.forEach(chip => {
     chip.addEventListener('click', () => {
       filterChips.forEach(c => c.classList.remove('active'));
@@ -757,7 +1052,6 @@ function initReviewForm() {
     });
   });
 
-  // Star hover & click interactivity
   ratingStars.forEach(star => {
     const val = parseInt(star.dataset.value, 10);
 
@@ -786,13 +1080,11 @@ function initReviewForm() {
     });
   });
 
-  // Open modal buttons (both top header & bottom CTA button after reviews list)
   openModalTriggers.forEach(btn => {
     btn.addEventListener('click', () => {
       const modalEl = document.getElementById('addReviewModal');
       if (modalEl && typeof bootstrap !== 'undefined') {
-        const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
-        modalInstance.show();
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
       }
     });
   });
@@ -860,7 +1152,6 @@ function initReviewForm() {
     });
   }
 
-  // Event delegation for "Helpful" vote buttons on review cards
   container.addEventListener('click', (e) => {
     const btn = e.target.closest('.review-helpful-btn');
     if (!btn) return;
@@ -924,7 +1215,7 @@ function renderReviews() {
       <div class="clean-white-card p-5 text-center">
         <i class="bi bi-chat-square-text fs-2 text-muted d-block mb-2"></i>
         <h5 class="fw-bold mb-1">No reviews in this star filter yet</h5>
-        <p class="small text-muted mb-0">Switch back to <strong>All Reviews</strong> or be the first to share your expedition story below!</p>
+        <p class="small text-muted mb-0">Switch back to <strong>All Reviews</strong> or share your expedition story below!</p>
       </div>`;
     return;
   }
@@ -1136,4 +1427,99 @@ function initTrekPlanner() {
       evaluateTrekMonth();
     });
   });
+}
+
+/* ==========================================================================
+   10. Chitral Travel Permit Modal (Member 3: Ali Abbas)
+   ========================================================================== */
+function initChitralPermitModal() {
+  const openBtn = document.getElementById('open-chitral-permit-btn');
+  const backdrop = document.getElementById('chitral-permit-backdrop');
+  const closeBtn = document.getElementById('close-chitral-permit-btn');
+  if (!openBtn || !backdrop) return;
+
+  openBtn.addEventListener('click', () => backdrop.classList.remove('d-none'));
+  if (closeBtn) closeBtn.addEventListener('click', () => backdrop.classList.add('d-none'));
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) backdrop.classList.add('d-none');
+  });
+}
+
+/* ==========================================================================
+   11. Blog & Travel Stories Filter + Load More + Reader Modal (Member 4)
+   ========================================================================== */
+function initBlogStories() {
+  const searchInput = document.getElementById('blog-search-input');
+  const chips = document.querySelectorAll('.blog-cat-chip');
+  const cards = document.querySelectorAll('.blog-story-col');
+  const loadMoreBtn = document.getElementById('blog-load-more-btn');
+  const modalBackdrop = document.getElementById('blog-reader-backdrop');
+  const closeReaderBtn = document.getElementById('blog-reader-close');
+  const readerTitle = document.getElementById('blog-reader-title');
+  const readerMeta = document.getElementById('blog-reader-meta');
+  const readerBody = document.getElementById('blog-reader-body');
+
+  if (!cards.length) return;
+
+  let activeCat = 'all';
+  let expandedMore = false;
+
+  function filterStories() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+
+    cards.forEach(col => {
+      const isExtra = col.dataset.extra === 'true';
+      const title = (col.dataset.title || '').toLowerCase();
+      const cat = (col.dataset.category || '').toLowerCase();
+      const body = (col.dataset.content || '').toLowerCase();
+
+      const matchCat = activeCat === 'all' || cat === activeCat;
+      const matchQuery = !query || title.includes(query) || body.includes(query) || cat.includes(query);
+      const allowedByLoadMore = !isExtra || expandedMore || query.length > 0 || activeCat !== 'all';
+
+      col.classList.toggle('d-none', !(matchCat && matchQuery && allowedByLoadMore));
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.classList.toggle('d-none', expandedMore || query.length > 0 || activeCat !== 'all');
+    }
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCat = chip.dataset.category || 'all';
+      filterStories();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener('input', filterStories);
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      expandedMore = true;
+      filterStories();
+    });
+  }
+
+  document.querySelectorAll('.blog-read-more-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const col = btn.closest('.blog-story-col');
+      if (!col || !modalBackdrop) return;
+      if (readerTitle) readerTitle.textContent = col.dataset.title || '';
+      if (readerMeta) readerMeta.textContent = `${col.dataset.category || ''} • ${col.dataset.date || ''}`;
+      if (readerBody) readerBody.textContent = col.dataset.content || '';
+      modalBackdrop.classList.remove('d-none');
+    });
+  });
+
+  if (closeReaderBtn && modalBackdrop) {
+    closeReaderBtn.addEventListener('click', () => modalBackdrop.classList.add('d-none'));
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.add('d-none');
+    });
+  }
+
+  filterStories();
 }

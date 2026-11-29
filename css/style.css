@@ -4,21 +4,19 @@
    ========================================================================== */
 
 :root {
-  /* High-Contrast Light Theme Palette */
-  --bg-page: #F8FAFC;              /* Clean Glacier White */
-  --bg-surface: #FFFFFF;           /* Crisp Pure White Surface */
-  --bg-subtle: #F1F5F9;            /* Soft Alpine Mist */
-  
-  --color-primary: #047857;        /* Deep Karakoram Pine */
-  --color-primary-hover: #065F46;
-  --color-accent: #0284C7;         /* Glacial Lake Cyan */
-  --color-gold: #D97706;           /* Mountain Sun Amber */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
 
-  /* Text Contrast - Strictly High Contrast (Never Invisible) */
-  --text-main: #0F172A;            /* Deep Jet Slate - Maximum Legibility */
-  --text-body: #334155;            /* Solid Dark Slate for paragraphs */
-  --text-muted: #64748B;           /* Legible secondary slate */
-  --text-inverse: #FFFFFF;         /* Crisp White for Dark/Hero Overlays */
+  --color-primary: #047857;
+  --color-primary-hover: #065F46;
+  --color-accent: #0284C7;
+  --color-gold: #D97706;
+
+  --text-main: #0F172A;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
 
   --border-light: #E2E8F0;
   --border-medium: #CBD5E1;
@@ -36,7 +34,6 @@
   --transition-fast: all 0.2s ease;
 }
 
-/* Base Reset & Text Legibility */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -76,8 +73,7 @@ p {
 }
 
 /* ==========================================================================
-   GLOBAL FIX: OVERRIDE ANY ACCIDENTAL WHITE-ON-WHITE TEXT
-   Ensures text is NEVER invisible on light sections
+   GLOBAL FIX: HIGH-CONTRAST TEXT PROTECTION
    ========================================================================== */
 section:not(.gowander-hero):not(.inner-page-header):not(.footer-clean):not(.footer-deosai) h1,
 section:not(.gowander-hero):not(.inner-page-header):not(.footer-clean):not(.footer-deosai) h2,
@@ -94,7 +90,6 @@ section:not(.gowander-hero):not(.inner-page-header):not(.footer-clean):not(.foot
   color: var(--text-body);
 }
 
-/* Aggressive Failsafe: Prevent text-white from causing invisible text on light backgrounds */
 body:not(.gowander-hero) .container .text-white:not(.inner-page-header *):not(.footer-clean *):not(.badge):not(.btn):not(.btn *):not(.output-price-box *):not(.curved-card *) {
   color: #0F172A !important;
 }
@@ -105,7 +100,6 @@ body:not(.gowander-hero) .container .text-white-50 {
   color: #64748B !important;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -121,7 +115,7 @@ body:not(.gowander-hero) .container .text-white-50 {
 }
 
 /* ==========================================================================
-   NAVIGATION (Solid High-Contrast Navbar Across All Pages)
+   NAVIGATION (Sticky Top Above All Page Elements)
    ========================================================================== */
 .top-contact-strip,
 .top-notice-bar {
@@ -157,7 +151,6 @@ body:not(.gowander-hero) .container .text-white-50 {
   z-index: 1040 !important;
 }
 
-/* Keep sticky sidebar cards below the navbar when scrolling */
 section .sticky-top,
 section .sticky-lg-top,
 section [style*="position: sticky"],
@@ -193,7 +186,6 @@ section [style*="position:sticky"] {
   font-weight: 700;
 }
 
-/* Navbar Links: Guaranteed High-Contrast Jet Slate & Single-Line Alignment */
 .navbar .nav-link,
 .navbar-dark .navbar-nav .nav-link,
 .navbar-light .navbar-nav .nav-link,
@@ -239,7 +231,6 @@ section [style*="position:sticky"] {
   filter: invert(0.2) !important;
 }
 
-/* Currency Switcher Pill */
 .curr-switch-box,
 .currency-pill-box {
   background: #F1F5F9 !important;
@@ -272,7 +263,6 @@ section [style*="position:sticky"] {
   box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3) !important;
 }
 
-/* Primary Buttons */
 .btn-pine,
 .btn-emerald {
   background: #047857 !important;
@@ -430,7 +420,6 @@ section [style*="position:sticky"] {
   margin-top: 4px;
 }
 
-/* The Curved Carousel Track */
 .arched-carousel-wrapper {
   position: relative;
   z-index: 10;
@@ -452,7 +441,6 @@ section [style*="position:sticky"] {
   justify-content: center;
 }
 
-/* Navigation Arrow Controls */
 .carousel-nav-btn {
   position: absolute;
   top: 50%;
@@ -545,7 +533,6 @@ section [style*="position:sticky"] {
   font-weight: 600;
 }
 
-/* Enter Valley Pill Badge on Active Card */
 .curved-card .enter-valley-badge {
   display: none;
   background: #047857;
@@ -568,7 +555,6 @@ section [style*="position:sticky"] {
   transition: transform 0.2s ease;
 }
 
-/* Positions Along the Smiling Arc */
 .curved-card.slot-far-left {
   transform: translate(-300px, 45px) rotate(-18deg) scale(0.82);
   z-index: 2;
@@ -695,7 +681,7 @@ section [style*="position:sticky"] {
 }
 
 /* ==========================================================================
-   INNER PAGE HEADERS (Distinctive Themed Banners with White Headers)
+   INNER PAGE HEADERS & BADGE CONTRAST FIX
    ========================================================================== */
 .inner-page-header {
   position: relative;
@@ -713,7 +699,6 @@ section [style*="position:sticky"] {
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
-/* Fix white-on-white badge inside dark inner-page-header (e.g., Chitral page) */
 .inner-page-header .badge.bg-light,
 .inner-page-header .badge {
   background: rgba(15, 23, 42, 0.55) !important;
@@ -736,7 +721,7 @@ section [style*="position:sticky"] {
 }
 
 /* ==========================================================================
-   UNIQUE VALLEY THEME ACCENTS FOR DESTINATION PAGES
+   UNIQUE VALLEY THEME ACCENTS
    ========================================================================== */
 body.theme-hunza .inner-page-header {
   background: linear-gradient(135deg, #78350F 0%, #064E3B 100%) !important;
@@ -788,7 +773,6 @@ body.theme-k2 .btn-pine:hover {
   background: #7F1D1D !important;
 }
 
-/* Valley Telemetry Strip */
 .telemetry-bar {
   background: #FFFFFF;
   border: 1px solid var(--border-light);
@@ -872,7 +856,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 }
 
 /* ==========================================================================
-   ACCORDIONS (Itinerary Timelines & FAQs - High Contrast)
+   ACCORDIONS (Itinerary Timelines & Safety FAQs)
    ========================================================================== */
 .itinerary-accordion .accordion-item {
   background: #FFFFFF !important;
@@ -937,7 +921,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 }
 
 /* ==========================================================================
-   FOOTER (High-Contrast Slate)
+   FOOTER & FLOATING WHATSAPP
    ========================================================================== */
 .footer-clean,
 .footer-deosai {
@@ -972,7 +956,6 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   color: #34D399 !important;
 }
 
-/* Floating WhatsApp Button */
 .whatsapp-floating-clean,
 .whatsapp-btn-float {
   position: fixed;
@@ -1000,7 +983,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 }
 
 /* ==========================================================================
-   INTERACTIVE REVIEWS SYSTEM & BOTTOM CTA BAR
+   INTERACTIVE REVIEWS SYSTEM
    ========================================================================== */
 #rating-stars .star {
   cursor: pointer;
@@ -1082,7 +1065,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 }
 
 /* ==========================================================================
-   DESTINATION FILTER & QUICK VIEW STICKY NOTE POPUP
+   DESTINATION FILTER, QUICK VIEW STICKY NOTE & SAVED PACKAGES BAR
    ========================================================================== */
 .dest-filter-toolbar {
   background: var(--bg-page);
@@ -1167,7 +1150,6 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
 }
 
-/* Interactive Card & Quick View Badge */
 .dest-interactive-card {
   cursor: pointer;
 }
@@ -1210,7 +1192,6 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   }
 }
 
-/* Empty State */
 .dest-empty-state {
   background: var(--bg-page);
   border: 2px dashed var(--border-medium);
@@ -1229,7 +1210,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   font-size: 1.75rem;
 }
 
-/* Quick View Sticky Note Popup */
+/* Sticky Note Modal */
 .sticky-note-backdrop {
   position: fixed;
   inset: 0;
@@ -1246,7 +1227,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 .sticky-note-card {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
   background: linear-gradient(165deg, #FEF9C3 0%, #FEF08A 100%);
   border: 2px solid #EAB308;
   border-radius: 16px 16px 28px 16px;
@@ -1330,7 +1311,7 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
 }
 
 /* ==========================================================================
-   VERTICAL PROTOTYPE: TREK PLANNER (FAIRY MEADOWS) & PACKING CHECKLIST
+   VERTICAL PROTOTYPES: TREK PLANNER, CUSTOM TRIP PLANNER & SAVED PACKAGES
    ========================================================================== */
 .trek-result-placeholder {
   border: 2px dashed var(--border-medium);
@@ -1342,7 +1323,6 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   border: 2px solid #10B981;
 }
 
-/* State 4: Orange Sticky Note Card for Closed Months */
 .orange-sticky-note {
   position: relative;
   background: linear-gradient(165deg, #FFEDD5 0%, #FED7AA 100%);
@@ -1351,4 +1331,37 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   box-shadow: 0 18px 36px rgba(124, 45, 18, 0.2), 5px 5px 0 #9A3412;
   transform: rotate(-0.7deg);
   animation: popInSticky 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.save-pkg-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-medium);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: var(--transition-fast);
+}
+
+.save-pkg-btn:hover,
+.save-pkg-btn.saved {
+  background: #047857;
+  color: #FFFFFF;
+  border-color: #047857;
+}
+
+.saved-packages-dock {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-primary);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-md);
 }

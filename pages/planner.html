@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Custom Trip Planner | Tailor-Made Expeditions | DEOSAI Expeditions</title>
-  <meta name="description" content="Design your tailor-made private Northern Pakistan vacation. Select travel dates, valleys, private 4x4 vehicle, and luxury hotel standards.">
-  
+  <title>Custom Trip Planner | Live Cost & Saved Plans | DEOSAI Expeditions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -14,21 +12,15 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
-  <!-- Top Notice Strip -->
   <div class="top-contact-strip d-none d-md-block">
     <div class="container d-flex justify-content-between align-items-center">
-      <div>
-        <i class="bi bi-shield-check text-success me-1"></i> Govt. of Pakistan DTS License #PK-8842 &bull; Tailor-Made Concierge Desk
-      </div>
+      <div><i class="bi bi-shield-check text-success me-1"></i> Govt. of Pakistan DTS License #PK-8842 &bull; Custom Itinerary Desk</div>
       <div class="d-flex align-items-center gap-3">
-        <span><i class="bi bi-stopwatch text-warning me-1"></i> Custom Itineraries Quoted in 24 Hours</span>
         <a href="tel:+923000000000"><i class="bi bi-telephone text-success me-1"></i> +92 (300) 000-0000</a>
       </div>
     </div>
   </div>
 
-  <!-- Master Navbar (Crisp White & High Contrast) -->
   <nav class="navbar navbar-expand-lg navbar-light navbar-alpine sticky-top">
     <div class="container">
       <a class="d-flex align-items-center gap-2 text-decoration-none" href="../index.html">
@@ -42,32 +34,28 @@
           <span class="brand-sub-alpine">EXPEDITIONS</span>
         </div>
       </a>
-
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navPlan">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navPlan">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link nav-link-alpine" href="../index.html">Home</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link nav-link-alpine dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Destinations</a>
             <ul class="dropdown-menu shadow-lg border-0 rounded-3">
-              <li><a class="dropdown-item py-2" href="destinations.html"><i class="bi bi-map text-success me-2"></i>Destinations Overview</a></li>
+              <li><a class="dropdown-item py-2" href="destinations.html">Destinations Overview</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item py-2" href="hunza.html"><i class="bi bi-pin-map text-primary me-2"></i>Hunza Valley</a></li>
-              <li><a class="dropdown-item py-2" href="skardu.html"><i class="bi bi-pin-map text-primary me-2"></i>Skardu & Baltistan</a></li>
-              <li><a class="dropdown-item py-2" href="swat.html"><i class="bi bi-pin-map text-primary me-2"></i>Swat & Kalam</a></li>
-              <li><a class="dropdown-item py-2" href="fairy-meadows.html"><i class="bi bi-pin-map text-primary me-2"></i>Fairy Meadows & Nanga Parbat</a></li>
-              <li><a class="dropdown-item py-2" href="chitral.html"><i class="bi bi-pin-map text-primary me-2"></i>Chitral & Kalash</a></li>
+              <li><a class="dropdown-item py-2" href="hunza.html">Hunza Valley</a></li>
+              <li><a class="dropdown-item py-2" href="skardu.html">Skardu & Baltistan</a></li>
+              <li><a class="dropdown-item py-2" href="swat.html">Swat & Kalam</a></li>
+              <li><a class="dropdown-item py-2" href="fairy-meadows.html">Fairy Meadows & Nanga Parbat</a></li>
+              <li><a class="dropdown-item py-2" href="chitral.html">Chitral & Kalash</a></li>
             </ul>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link nav-link-alpine dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Tour Packages</a>
             <ul class="dropdown-menu shadow-lg border-0 rounded-3">
-              <li><a class="dropdown-item py-2" href="packages.html"><i class="bi bi-grid text-success me-2"></i>Tour Packages</a></li>
-              <li><a class="dropdown-item py-2 active" href="planner.html"><i class="bi bi-sliders text-info me-2"></i>Custom Trip Planner</a></li>
-              <li><a class="dropdown-item py-2" href="seasonal.html"><i class="bi bi-flower1 text-warning me-2"></i>Seasonal Guide</a></li>
+              <li><a class="dropdown-item py-2" href="packages.html">Tour Packages</a></li>
+              <li><a class="dropdown-item py-2 active" href="planner.html">Custom Trip Planner</a></li>
+              <li><a class="dropdown-item py-2" href="seasonal.html">Seasonal Guide</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link nav-link-alpine" href="gallery.html">Gallery</a></li>
@@ -76,19 +64,16 @@
           <li class="nav-item"><a class="nav-link nav-link-alpine" href="blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link nav-link-alpine" href="contact.html">Contact</a></li>
         </ul>
-
         <div class="d-flex align-items-center gap-3">
           <div class="curr-switch-box">
             <button class="curr-pill-btn active" id="curr-pkr">₨ PKR</button>
             <button class="curr-pill-btn" id="curr-usd">$ USD</button>
           </div>
-          <a href="planner.html" class="btn btn-pine d-none d-sm-inline-flex active">Plan Trip &rarr;</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header -->
   <header class="inner-page-header">
     <div class="container position-relative z-2">
       <nav aria-label="breadcrumb">
@@ -97,166 +82,178 @@
           <li class="breadcrumb-item active" aria-current="page">Custom Trip Planner</li>
         </ol>
       </nav>
-      <span class="badge bg-light bg-opacity-20 text-white font-mono small px-3 py-1 mb-2">
-        <i class="bi bi-sliders text-warning me-1"></i> BESPOKE EXPEDITION ARCHITECTURE
-      </span>
       <h1 class="display-4 fw-bold text-white mt-1">Custom Trip Planner</h1>
       <p class="lead text-light mb-0" style="max-width: 650px;">
-        Tell us your dream route, party size, and preferred pace. Our team in Islamabad and Skardu will engineer a personalized day-by-day itinerary within 24 hours.
+        Configure your valleys, vehicle, and hotel tier with live cost calculation and instant WhatsApp booking confirmation.
       </p>
     </div>
   </header>
 
-  <!-- Multi-Step Interactive Form (High-Contrast White & Jet Slate) -->
-  <section class="py-5" style="background: var(--bg-surface);">
-    <div class="container py-4">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          
-          <div class="clean-white-card p-4 p-md-5">
-            <form id="custom-planner-form" action="contact.html" method="GET">
-              
-              <!-- Step 1: Valleys to Visit -->
-              <div class="mb-5">
-                <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-3 py-1 mb-2">STEP 01</span>
-                <h3 class="fw-bold mb-3" style="color: var(--text-main);">Which valleys do you want to explore?</h3>
-                <div class="row g-3">
-                  <div class="col-md-4 col-6">
-                    <label class="form-check p-3 rounded-3 w-100 border" style="background: var(--bg-page); cursor: pointer;">
-                      <input class="form-check-input" type="checkbox" name="valleys" value="Hunza Valley" checked>
-                      <strong class="d-block mt-1" style="color: var(--text-main);">Hunza Valley</strong>
-                      <span class="text-muted small">Passu, Attabad, Khunjerab</span>
-                    </label>
-                  </div>
-                  <div class="col-md-4 col-6">
-                    <label class="form-check p-3 rounded-3 w-100 border" style="background: var(--bg-page); cursor: pointer;">
-                      <input class="form-check-input" type="checkbox" name="valleys" value="Skardu & Baltistan" checked>
-                      <strong class="d-block mt-1" style="color: var(--text-main);">Skardu & Baltistan</strong>
-                      <span class="text-muted small">Deosai Plains, Sheosar Lake</span>
-                    </label>
-                  </div>
-                  <div class="col-md-4 col-6">
-                    <label class="form-check p-3 rounded-3 w-100 border" style="background: var(--bg-page); cursor: pointer;">
-                      <input class="form-check-input" type="checkbox" name="valleys" value="Fairy Meadows & Nanga Parbat">
-                      <strong class="d-block mt-1" style="color: var(--text-main);">Fairy Meadows</strong>
-                      <span class="text-muted small">Nanga Parbat Base Camp</span>
-                    </label>
-                  </div>
-                  <div class="col-md-4 col-6">
-                    <label class="form-check p-3 rounded-3 w-100 border" style="background: var(--bg-page); cursor: pointer;">
-                      <input class="form-check-input" type="checkbox" name="valleys" value="Swat & Kalam">
-                      <strong class="d-block mt-1" style="color: var(--text-main);">Swat & Kalam</strong>
-                      <span class="text-muted small">Mahodand, Malam Jabba</span>
-                    </label>
-                  </div>
-                  <div class="col-md-4 col-6">
-                    <label class="form-check p-3 rounded-3 w-100 border" style="background: var(--bg-page); cursor: pointer;">
-                      <input class="form-check-input" type="checkbox" name="valleys" value="Chitral & Kalash">
-                      <strong class="d-block mt-1" style="color: var(--text-main);">Chitral & Kalash</strong>
-                      <span class="text-muted small">Bumburet, Shandur Pass</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
+  <section class="py-5">
+    <div class="container py-3">
+      <!-- State 5: Saved Status (After Reload) Banner -->
+      <div id="planner-saved-status-banner" class="alert alert-success rounded-4 d-none mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <i class="bi bi-bookmark-check-fill me-2"></i>
+          <strong id="planner-saved-status-text">Saved Trip Request loaded from your last session.</strong>
+        </div>
+        <button type="button" id="planner-clear-saved-btn" class="btn btn-sm btn-outline-success rounded-pill">Clear Saved Plan</button>
+      </div>
 
-              <!-- Step 2: Trip Logistics -->
-              <div class="mb-5">
-                <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-3 py-1 mb-2">STEP 02</span>
-                <h3 class="fw-bold mb-3" style="color: var(--text-main);">Group Logistics & Timing</h3>
-                <div class="row g-3">
-                  <div class="col-md-4">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Approximate Travel Month</label>
-                    <select class="form-select border-secondary border-opacity-25 py-2" id="plan-month">
-                      <option>April (Cherry Blossom)</option>
-                      <option>May – June (Early Summer / Kalash)</option>
-                      <option selected>July – August (Peak Summer / Deosai)</option>
-                      <option>September – October (Golden Autumn)</option>
-                      <option>Winter (December – February)</option>
-                    </select>
-                  </div>
-                  <div class="col-md-4">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Trip Duration</label>
-                    <select class="form-select border-secondary border-opacity-25 py-2" id="plan-duration">
-                      <option>5 to 7 Days (Short Break)</option>
-                      <option selected>8 to 10 Days (Recommended)</option>
-                      <option>12 to 14 Days (Grand Circuit)</option>
-                      <option>15+ Days (Full Karakoram)</option>
-                    </select>
-                  </div>
-                  <div class="col-md-4">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Total Number of Guests</label>
-                    <input type="number" class="form-control border-secondary border-opacity-25 py-2" id="plan-guests" min="1" max="50" value="4">
-                  </div>
-                </div>
-              </div>
+      <!-- State 3: Validation Error State -->
+      <div id="planner-state-error" class="alert alert-danger rounded-4 d-none mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2" role="alert">
+        <div>
+          <i class="bi bi-x-circle-fill me-2"></i>
+          <strong>Error State:</strong> <span id="planner-error-msg">Please select at least one valley and travel month.</span>
+        </div>
+        <button type="button" id="planner-try-again-btn" class="btn btn-sm btn-danger rounded-pill">Try Again</button>
+      </div>
 
-              <!-- Step 3: Vehicle & Accommodation Standards -->
-              <div class="mb-5">
-                <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-3 py-1 mb-2">STEP 03</span>
-                <h3 class="fw-bold mb-3" style="color: var(--text-main);">Vehicle & Accommodation Style</h3>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Vehicle Choice</label>
-                    <select class="form-select border-secondary border-opacity-25 py-2" id="plan-vehicle">
-                      <option selected>Toyota Land Cruiser Prado 4x4 (1-4 Guests)</option>
-                      <option>Toyota Grand Cabin HiAce (5-10 Guests)</option>
-                      <option>Toyota Coaster Saloon (11-20 Guests)</option>
-                      <option>Saloon Sedan Corolla (Budget 1-3 Guests)</option>
-                    </select>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Hotel Tier</label>
-                    <select class="form-select border-secondary border-opacity-25 py-2" id="plan-tier">
-                      <option selected>Boutique Resorts (Serena / Luxus Hunza)</option>
-                      <option>Ultra-Luxury Heritage Forts (Shigar & Khaplu Fort)</option>
-                      <option>Standard Clean Mountain Lodges (Budget Conscious)</option>
-                      <option>Alpine Glamping & Camp Out</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
+      <div class="row g-4 align-items-start">
+        <!-- Left: 1. Empty / Interactive Form -->
+        <div class="col-lg-7">
+          <form id="custom-planner-form" class="clean-white-card p-4 p-md-5" novalidate>
+            <h3 class="fw-bold mb-3">1. Configure Your Expedition</h3>
 
-              <!-- Step 4: Notes -->
-              <div class="mb-4">
-                <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-3 py-1 mb-2">STEP 04</span>
-                <h3 class="fw-bold mb-3" style="color: var(--text-main);">Preferences & Special Requests</h3>
-                <div class="row g-3">
-                  <div class="col-12">
-                    <label class="form-label fw-bold small" style="color: var(--text-main);">Special Requests (Optional)</label>
-                    <textarea class="form-control border-secondary border-opacity-25 py-2" id="plan-notes" rows="3" placeholder="Tell us about dietary needs, photography stops, honeymoon arrangements, or elderly accessibility..."></textarea>
-                  </div>
-                </div>
+            <label class="form-label small fw-bold font-mono text-uppercase">Select Destination Valleys</label>
+            <div class="row g-2 mb-4">
+              <div class="col-sm-6">
+                <label class="checklist-item mb-0">
+                  <input type="checkbox" name="valleys" value="Hunza Valley" class="form-check-input mt-0">
+                  <span>Hunza Valley</span>
+                </label>
               </div>
-
-              <div class="text-end pt-3">
-                <button type="submit" class="btn btn-pine btn-lg px-5">
-                  <i class="bi bi-whatsapp me-2"></i> Continue to Booking & WhatsApp &rarr;
-                </button>
+              <div class="col-sm-6">
+                <label class="checklist-item mb-0">
+                  <input type="checkbox" name="valleys" value="Skardu & Baltistan" class="form-check-input mt-0">
+                  <span>Skardu & Baltistan</span>
+                </label>
               </div>
+              <div class="col-sm-6">
+                <label class="checklist-item mb-0">
+                  <input type="checkbox" name="valleys" value="Fairy Meadows" class="form-check-input mt-0">
+                  <span>Fairy Meadows</span>
+                </label>
+              </div>
+              <div class="col-sm-6">
+                <label class="checklist-item mb-0">
+                  <input type="checkbox" name="valleys" value="Chitral & Kalash" class="form-check-input mt-0">
+                  <span>Chitral & Kalash</span>
+                </label>
+              </div>
+              <div class="col-sm-6">
+                <label class="checklist-item mb-0">
+                  <input type="checkbox" name="valleys" value="Swat & Kalam" class="form-check-input mt-0">
+                  <span>Swat & Kalam</span>
+                </label>
+              </div>
+            </div>
 
-            </form>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="plan-month" class="form-label small fw-bold">Travel Month *</label>
+                <select id="plan-month" class="form-select rounded-3">
+                  <option value="">Select Month...</option>
+                  <option value="May">May</option>
+                  <option value="June">June</option>
+                  <option value="July">July</option>
+                  <option value="August">August</option>
+                  <option value="September">September</option>
+                  <option value="October">October</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="plan-duration" class="form-label small fw-bold">Duration</label>
+                <select id="plan-duration" class="form-select rounded-3">
+                  <option value="5 Days">5 Days</option>
+                  <option value="7 Days" selected>7 Days</option>
+                  <option value="10 Days">10 Days</option>
+                  <option value="12 Days">12 Days</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="plan-guests" class="form-label small fw-bold">Guests</label>
+                <input type="number" id="plan-guests" class="form-control rounded-3" value="2" min="1" max="20">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="plan-vehicle" class="form-label small fw-bold">Vehicle</label>
+                <select id="plan-vehicle" class="form-select rounded-3">
+                  <option value="Toyota Prado 4x4">Toyota Prado 4x4</option>
+                  <option value="Sedan Corolla">Sedan Corolla</option>
+                  <option value="Grand Cabin HiAce">Grand Cabin HiAce</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="plan-tier" class="form-label small fw-bold">Hotel Tier</label>
+                <select id="plan-tier" class="form-select rounded-3">
+                  <option value="Boutique Resorts">Boutique Resorts</option>
+                  <option value="Standard Lodges">Standard Lodges</option>
+                  <option value="Heritage Forts">Heritage Forts</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="plan-notes" class="form-label small fw-bold">Special Notes (Optional)</label>
+              <textarea id="plan-notes" class="form-control rounded-3" rows="2" placeholder="Flights from Islamabad, dietary preferences, or festival dates..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-pine w-100 py-3">
+              <i class="bi bi-check2-circle"></i> Submit Custom Trip Request &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: 2. Active Selection & Live Calculation -->
+        <div class="col-lg-5">
+          <div class="output-price-box sticky-lg-top" style="top: 95px;">
+            <span class="badge bg-light bg-opacity-20 text-white font-mono small px-3 py-1 mb-2">LIVE CALCULATION</span>
+            <div class="price-huge" id="planner-live-cost">PKR 426,000</div>
+            <p class="small text-white opacity-75 mb-4" id="planner-live-meta">7 Days • 2 Guests • Select at least 1 valley</p>
+            <button type="button" id="planner-details-btn" class="btn btn-light rounded-pill fw-bold px-4 py-2">
+              <i class="bi bi-receipt me-1"></i> View Cost Details
+            </button>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Clean High-Contrast Footer -->
-  <footer class="footer-clean">
-    <div class="container text-center text-md-start">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <h5 class="fw-bold font-mono text-white mb-2">DEOSAI <span class="text-pine">EXPEDITIONS</span></h5>
-          <p class="small text-light text-opacity-75 mb-0">Licensed by the Department of Tourist Services, Government of Pakistan (Lic #PK-8842).</p>
+  <!-- Cost Details Modal -->
+  <div class="modal fade" id="plannerDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom px-4 py-3">
+          <h5 class="modal-title fw-bold">Live Cost Breakdown</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="col-lg-4 text-center">
-          <span class="small text-light text-opacity-75">&copy; 2026 DEOSAI Expeditions (Pvt) Ltd. All rights reserved.</span>
-        </div>
-        <div class="col-lg-4 text-md-end">
-          <a href="packages.html" class="text-white text-decoration-none small">Browse Tour Packages &rarr;</a>
-        </div>
+        <div class="modal-body p-4" id="planner-breakdown-body"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- State 4: Confirmation / Success Popup -->
+  <div id="planner-confirm-backdrop" class="sticky-note-backdrop d-none" role="dialog" aria-modal="true">
+    <div class="sticky-note-card text-center">
+      <div class="sticky-note-pin"></div>
+      <button type="button" id="planner-confirm-close" class="sticky-note-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div class="fs-1 text-pine mb-1"><i class="bi bi-check-circle-fill"></i></div>
+      <h4 class="fw-bold mb-1">TRIP REQUEST RECEIVED!</h4>
+      <div class="font-mono fw-bold text-pine fs-5 mb-2">Estimated Cost: <span id="planner-confirm-cost">PKR 92,000</span></div>
+      <p class="small mb-2" id="planner-confirm-summary"></p>
+      <p class="small text-muted mb-3">Saved to your browser. We will contact you on WhatsApp shortly!</p>
+      <a id="planner-confirm-wa" href="https://wa.me/923000000000" target="_blank" class="btn btn-pine w-100">
+        <i class="bi bi-whatsapp"></i> Open WhatsApp Confirmation &rarr;
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer-clean">
+    <div class="container text-center">
+      <div class="small text-light text-opacity-75">&copy; 2026 DEOSAI Expeditions (Pvt) Ltd. All rights reserved.</div>
     </div>
   </footer>
 
