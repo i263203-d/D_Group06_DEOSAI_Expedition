@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Stories & Guides | Blog | DEOSAI Expeditions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="top-contact-strip d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div><i class="bi bi-shield-check text-success me-1"></i> Govt. of Pakistan DTS License #PK-8842 &bull; Field Notes & Guides</div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:+923000000000"><i class="bi bi-telephone text-success me-1"></i> +92 (300) 000-0000</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-light navbar-alpine sticky-top">
+    <div class="container">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="../index.html">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M5 6C5 4.89543 5.89543 4 7 4H18C25.732 4 32 10.268 32 18C32 25.732 25.732 32 18 32H7C5.89543 32 5 31.1046 5 30V6Z" stroke="#047857" stroke-width="2.5" fill="rgba(4, 120, 87, 0.08)"/>
+          <path d="M10 27L17 14L24 27" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17" cy="10" r="2.2" fill="#D97706"/>
+        </svg>
+        <div>
+          <span class="brand-title-alpine">DEOSAI</span>
+          <span class="brand-sub-alpine">EXPEDITIONS</span>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="../index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Destinations</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2" href="destinations.html">Destinations Overview</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="hunza.html">Hunza Valley</a></li>
+              <li><a class="dropdown-item py-2" href="skardu.html">Skardu & Baltistan</a></li>
+              <li><a class="dropdown-item py-2" href="swat.html">Swat & Kalam</a></li>
+              <li><a class="dropdown-item py-2" href="fairy-meadows.html">Fairy Meadows & Nanga Parbat</a></li>
+              <li><a class="dropdown-item py-2" href="chitral.html">Chitral & Kalash</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tour Packages</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2" href="packages.html">Tour Packages</a></li>
+              <li><a class="dropdown-item py-2" href="planner.html">Custom Trip Planner</a></li>
+              <li><a class="dropdown-item py-2" href="seasonal.html">Seasonal Guide</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="tips.html">Travel Tips</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine active" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="curr-switch-box">
+            <button class="curr-pill-btn active" id="curr-pkr">₨ PKR</button>
+            <button class="curr-pill-btn" id="curr-usd">$ USD</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="inner-page-header">
+    <div class="container position-relative z-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom mb-2">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Blog</li>
+        </ol>
+      </nav>
+      <h1 class="display-4 fw-bold text-white mt-1">Travel Stories & Guides</h1>
+      <p class="lead text-light mb-0" style="max-width: 650px;">
+        Budget breakdowns, local food guides, and festival field reports from our mountain expedition leaders.
+      </p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container py-3">
+      <!-- Search & Category Pills (All, Culture, Food, Tips) -->
+      <div class="dest-filter-toolbar mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <i class="bi bi-search dest-search-icon"></i>
+              <input type="text" id="blog-search-input" class="form-control dest-search-field" placeholder="Search stories...">
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+              <button type="button" class="dest-chip blog-cat-chip active" data-category="all">All</button>
+              <button type="button" class="dest-chip blog-cat-chip" data-category="culture">Culture</button>
+              <button type="button" class="dest-chip blog-cat-chip" data-category="food">Food</button>
+              <button type="button" class="dest-chip blog-cat-chip" data-category="tips">Tips</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Cards Grid -->
+      <div class="row g-4 mb-4">
+        <!-- Story 1 -->
+        <div class="col-md-4 blog-story-col" data-category="tips" data-title="7 Days in Hunza on a Budget" data-date="12 Nov 2026" data-content="Traveling from Islamabad to Karimabad via Babusar Pass or the Karakoram Highway can easily fit a smart budget when sharing a 4x4 vehicle, staying in family-run guesthouses in Duikar and Passu, and dining on fresh chapshuro and apricot soup.">
+          <div class="clean-white-card h-100 d-flex flex-column">
+            <div class="package-card-img-wrap" style="height: 200px;">
+              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="7 Days in Hunza on a Budget">
+              <span class="badge-tag-amber">Tips &bull; 12 Nov 2026</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="fw-bold mb-2">7 Days in Hunza on a Budget</h4>
+                <p class="small text-muted mb-3">Complete daily cost breakdown for transport, Passu guesthouses, and Attabad boating.</p>
+              </div>
+              <button type="button" class="btn btn-pine-outline btn-sm blog-read-more-btn">Read more &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="col-md-4 blog-story-col" data-category="food" data-title="What to Eat in Skardu" data-date="5 Nov 2026" data-content="From steaming plates of Balti Mamtu dumplings and buckwheat Prapu noodles to organic sea-buckthorn juice and dried Hunza-Balti apricots, Skardu's mountain cuisine is built for high-altitude energy.">
+          <div class="clean-white-card h-100 d-flex flex-column">
+            <div class="package-card-img-wrap" style="height: 200px;">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="What to Eat in Skardu">
+              <span class="badge-tag-amber">Food &bull; 5 Nov 2026</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="fw-bold mb-2">What to Eat in Skardu</h4>
+                <p class="small text-muted mb-3">Must-try Balti dishes including Mamtu, Prapu, Marzan, and wild sea-buckthorn nectar.</p>
+              </div>
+              <button type="button" class="btn btn-pine-outline btn-sm blog-read-more-btn">Read more &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="col-md-4 blog-story-col" data-category="culture" data-title="Kalash Festival Guide" data-date="28 Oct 2026" data-content="Planning around Chilam Joshi in May, Uchal in August, or Chaumos in December? Learn respectful photography etiquette, homestay tips in Bumburet, and how to travel via Lowari Tunnel.">
+          <div class="clean-white-card h-100 d-flex flex-column">
+            <div class="package-card-img-wrap" style="height: 200px;">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Kalash Festival Guide">
+              <span class="badge-tag-amber">Culture &bull; 28 Oct 2026</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="fw-bold mb-2">Kalash Festival Guide</h4>
+                <p class="small text-muted mb-3">Dates, cultural etiquette, and valley logistics for Chilam Joshi, Uchal, and Chaumos.</p>
+              </div>
+              <button type="button" class="btn btn-pine-outline btn-sm blog-read-more-btn">Read more &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 4 (Revealed on "Load more stories") -->
+        <div class="col-md-4 blog-story-col d-none" data-extra="true" data-category="tips" data-title="Packing for Fairy Meadows & Nanga Parbat" data-date="15 Oct 2026" data-content="Why ankle-support hiking boots, layered thermal fleece, trekking poles, and cash in small denominations make the 3-hour Raikot-to-Fairy-Meadows ascent effortless.">
+          <div class="clean-white-card h-100 d-flex flex-column">
+            <div class="package-card-img-wrap" style="height: 200px;">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Packing for Fairy Meadows">
+              <span class="badge-tag-amber">Tips &bull; 15 Oct 2026</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="fw-bold mb-2">Packing for Fairy Meadows & Nanga Parbat</h4>
+                <p class="small text-muted mb-3">Essential footwear, night temperature gear, and jeep transfer tips from Raikot Bridge.</p>
+              </div>
+              <button type="button" class="btn btn-pine-outline btn-sm blog-read-more-btn">Read more &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="button" id="blog-load-more-btn" class="btn btn-pine px-4">
+          <i class="bi bi-plus-circle"></i> Load more stories
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Reader Modal -->
+  <div id="blog-reader-backdrop" class="sticky-note-backdrop d-none" role="dialog" aria-modal="true">
+    <div class="sticky-note-card">
+      <div class="sticky-note-pin"></div>
+      <button type="button" id="blog-reader-close" class="sticky-note-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div id="blog-reader-meta" class="font-mono small fw-bold text-uppercase mb-1" style="color: #92400E !important;"></div>
+      <h4 id="blog-reader-title" class="fw-bold mb-3"></h4>
+      <p id="blog-reader-body" class="small mb-3"></p>
+      <a href="planner.html" class="btn btn-pine w-100">Plan This Trip &rarr;</a>
+    </div>
+  </div>
+
+  <footer class="footer-clean">
+    <div class="container text-center">
+      <div class="small text-light text-opacity-75">&copy; 2026 DEOSAI Expeditions (Pvt) Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/923000000000" target="_blank" class="whatsapp-floating-clean" aria-label="WhatsApp Us"><i class="bi bi-whatsapp"></i></a>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
