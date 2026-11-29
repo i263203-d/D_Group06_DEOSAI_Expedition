@@ -968,7 +968,241 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   color: #FFFFFF !important;
 }
 
-/* Mobile Responsive */
+/* Review star rating */
+#rating-stars .star {
+  cursor: pointer;
+  font-size: 1.8rem;
+  color: #ffc107;
+  transition: color 0.2s;
+}
+#rating-stars .star:hover,
+#rating-stars .star.active {
+  color: #ff9800;
+}
+
+/* ==========================================================================
+   DESTINATION FILTER & QUICK VIEW STICKY NOTE POPUP
+   ========================================================================== */
+.dest-filter-toolbar {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.dest-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.dest-search-field {
+  padding: 0.72rem 2.6rem 0.72rem 2.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-medium);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  transition: var(--transition-fast);
+}
+
+.dest-search-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.12);
+  outline: none;
+}
+
+.dest-clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #E2E8F0;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dest-clear-btn:hover {
+  background: #CBD5E1;
+}
+
+.dest-chip {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-medium);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dest-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #ECFDF5;
+}
+
+.dest-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+}
+
+/* Interactive Card & Quick View Badge */
+.dest-interactive-card {
+  cursor: pointer;
+}
+
+.dest-interactive-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.quick-view-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: var(--transition-fast);
+}
+
+.dest-interactive-card:hover .quick-view-pill {
+  background: var(--color-primary);
+  border-color: #34D399;
+}
+
+.dest-wide-img-wrap {
+  min-width: 320px;
+  height: 280px;
+}
+
+@media (max-width: 767px) {
+  .dest-wide-img-wrap {
+    min-width: 100%;
+    height: 240px;
+  }
+}
+
+/* Empty State */
+.dest-empty-state {
+  background: var(--bg-page);
+  border: 2px dashed var(--border-medium);
+  border-radius: 20px;
+}
+
+.empty-state-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #FEF3C7;
+  color: #D97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+/* Quick View Sticky Note Popup */
+.sticky-note-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 1060;
+  animation: fadeInBackdrop 0.2s ease;
+}
+
+.sticky-note-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(165deg, #FEF9C3 0%, #FEF08A 100%);
+  border: 2px solid #EAB308;
+  border-radius: 16px 16px 28px 16px;
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35), 6px 6px 0 #064E3B;
+  transform: rotate(-0.8deg);
+  animation: popInSticky 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-note-pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #EF4444, #991B1B);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.sticky-note-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.sticky-note-close:hover {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+.sticky-note-specs {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(202, 138, 4, 0.3);
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popInSticky {
+  from { opacity: 0; transform: scale(0.92) rotate(-2deg); }
+  to { opacity: 1; transform: scale(1) rotate(-0.8deg); }
+}
+
 @media (max-width: 991px) {
   .arched-carousel-wrapper {
     height: 220px;
@@ -993,14 +1227,27 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
     transform: translate(190px, 30px) rotate(15deg) scale(0.75);
   }
 }
-.footer-clean p,
-.footer-clean .text-muted,
-.footer-deosai p,
-.footer-deosai .text-muted {
-  color: #CBD5E1 !important;
+
+/* ==========================================================================
+   VERTICAL PROTOTYPE: TREK PLANNER (FAIRY MEADOWS) & PACKING CHECKLIST
+   ========================================================================== */
+.trek-result-placeholder {
+  border: 2px dashed var(--border-medium);
+  background: var(--bg-page);
 }
-/* Fix white-on-white badge text inside inner page banners */
-.inner-page-header .badge.bg-light,
-.inner-page-header .badge.bg-white {
-  color: #0F172A !important;
+
+.trek-open-card {
+  background: #ECFDF5;
+  border: 2px solid #10B981;
+}
+
+/* State 4: Orange Sticky Note Card for Closed Months */
+.orange-sticky-note {
+  position: relative;
+  background: linear-gradient(165deg, #FFEDD5 0%, #FED7AA 100%);
+  border: 2px solid #F97316;
+  border-radius: 14px 14px 26px 14px;
+  box-shadow: 0 18px 36px rgba(124, 45, 18, 0.2), 5px 5px 0 #9A3412;
+  transform: rotate(-0.7deg);
+  animation: popInSticky 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }

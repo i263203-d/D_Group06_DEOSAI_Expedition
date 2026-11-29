@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations Overview | Northern Pakistan Valleys | DEOSAI Expeditions</title>
+  <meta name="description" content="Explore all 5 Himalayan & Karakoram valleys: Hunza, Skardu, Swat, Fairy Meadows, and Chitral. Filter by elevation, season, or terrain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Top Notice Strip -->
+  <div class="top-contact-strip d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <i class="bi bi-shield-check text-success me-1"></i> Govt. of Pakistan DTS License #PK-8842 &bull; Gilgit-Baltistan & KPK Operations Open
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-compass text-warning me-1"></i> Season 2026 Expeditions Ready</span>
+        <a href="tel:+923000000000"><i class="bi bi-telephone text-success me-1"></i> +92 (300) 000-0000</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-alpine sticky-top">
+    <div class="container">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="../index.html">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M5 6C5 4.89543 5.89543 4 7 4H18C25.732 4 32 10.268 32 18C32 25.732 25.732 32 18 32H7C5.89543 32 5 31.1046 5 30V6Z" stroke="#047857" stroke-width="2.5" fill="rgba(4, 120, 87, 0.08)"/>
+          <path d="M10 27L17 14L24 27" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17" cy="10" r="2.2" fill="#D97706"/>
+        </svg>
+        <div>
+          <span class="brand-title-alpine">DEOSAI</span>
+          <span class="brand-sub-alpine">EXPEDITIONS</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="../index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Destinations</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2 active" href="destinations.html"><i class="bi bi-map text-success me-2"></i>Destinations Overview</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="hunza.html"><i class="bi bi-pin-map text-primary me-2"></i>Hunza Valley</a></li>
+              <li><a class="dropdown-item py-2" href="skardu.html"><i class="bi bi-pin-map text-primary me-2"></i>Skardu & Baltistan</a></li>
+              <li><a class="dropdown-item py-2" href="swat.html"><i class="bi bi-pin-map text-primary me-2"></i>Swat & Kalam</a></li>
+              <li><a class="dropdown-item py-2" href="fairy-meadows.html"><i class="bi bi-pin-map text-primary me-2"></i>Fairy Meadows & Nanga Parbat</a></li>
+              <li><a class="dropdown-item py-2" href="chitral.html"><i class="bi bi-pin-map text-primary me-2"></i>Chitral & Kalash</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tour Packages</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2" href="packages.html"><i class="bi bi-grid text-success me-2"></i>Tour Packages</a></li>
+              <li><a class="dropdown-item py-2" href="planner.html"><i class="bi bi-sliders text-info me-2"></i>Custom Trip Planner</a></li>
+              <li><a class="dropdown-item py-2" href="seasonal.html"><i class="bi bi-flower1 text-warning me-2"></i>Seasonal Guide</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="tips.html">Travel Tips</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="curr-switch-box">
+            <button class="curr-pill-btn active" id="curr-pkr">₨ PKR</button>
+            <button class="curr-pill-btn" id="curr-usd">$ USD</button>
+          </div>
+          <a href="planner.html" class="btn btn-pine d-none d-sm-inline-flex">Plan Trip &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="inner-page-header">
+    <div class="container position-relative z-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom mb-2">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Destinations</li>
+        </ol>
+      </nav>
+      <span class="badge bg-light bg-opacity-20 text-white font-mono small px-3 py-1 mb-2">
+        <i class="bi bi-compass text-warning me-1"></i> 5 ALPINE & KARAKORAM REALMS
+      </span>
+      <h1 class="display-4 fw-bold text-white mt-1">Explore Our Destinations</h1>
+      <p class="lead text-light mb-0" style="max-width: 660px;">
+        Search by valley, lake, or peak, filter by travel style, or click any card for an instant Quick View snapshot.
+      </p>
+    </div>
+  </header>
+
+  <!-- Interactive Destination Directory -->
+  <section class="py-5">
+    <div class="container py-3">
+
+      <!-- Search & Category Filter Toolbar -->
+      <div class="dest-filter-toolbar mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <div class="position-relative">
+              <i class="bi bi-search dest-search-icon"></i>
+              <input
+                type="text"
+                id="dest-search-input"
+                class="form-control dest-search-field"
+                placeholder="Search Hunza, Skardu, Deosai, lakes, treks..."
+                aria-label="Search destinations"
+              >
+              <button type="button" id="dest-search-clear" class="dest-clear-btn d-none" aria-label="Clear search">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end" role="group" aria-label="Filter destinations by category">
+              <button type="button" class="dest-chip active" data-category="all">All Valleys (5)</button>
+              <button type="button" class="dest-chip" data-category="lakes">Alpine Lakes</button>
+              <button type="button" class="dest-chip" data-category="trekking">High-Altitude Treks</button>
+              <button type="button" class="dest-chip" data-category="culture">Culture & Forts</button>
+              <button type="button" class="dest-chip" data-category="family">Family & Scenic</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+          <span id="dest-results-count" class="font-mono small fw-bold text-muted">Showing all 5 destinations</span>
+          <span class="small text-muted d-none d-sm-inline"><i class="bi bi-sticky text-warning me-1"></i> Click any card for Quick View</span>
+        </div>
+      </div>
+
+      <!-- Empty State (Shown when search/filter matches 0 cards) -->
+      <div id="dest-no-results" class="dest-empty-state text-center p-5 my-4 d-none">
+        <div class="empty-state-icon mx-auto mb-3">
+          <i class="bi bi-compass"></i>
+        </div>
+        <h4 class="fw-bold mb-2">No matching valleys found</h4>
+        <p id="dest-no-results-msg" class="text-muted mb-4">
+          No destinations found. Try <strong>Hunza</strong> or <strong>Skardu</strong>.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button type="button" class="btn btn-pine-outline btn-sm quick-suggest-btn" data-suggest="Hunza">Try Hunza</button>
+          <button type="button" class="btn btn-pine-outline btn-sm quick-suggest-btn" data-suggest="Skardu">Try Skardu</button>
+          <button type="button" id="dest-reset-btn" class="btn btn-pine btn-sm">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Destination Cards Grid -->
+      <div class="row g-4" id="dest-cards-grid">
+
+        <!-- 1. Hunza Valley -->
+        <div
+          class="col-lg-6 dest-card-col"
+          data-title="Hunza Valley"
+          data-elevation="2,500m – 4,693m"
+          data-season="Apr – Nov"
+          data-duration="6 – 8 Days"
+          data-highlights="Passu Cones, Attabad Lake, Baltit & Altit Forts, Khunjerab Pass"
+          data-summary="Cathedral peaks towering over the ancient Silk Road, turquoise Attabad Lake, centuries-old royal forts, and blooming apricot orchards."
+          data-categories="lakes,culture,family"
+          data-link="hunza.html"
+        >
+          <div class="clean-white-card dest-interactive-card h-100 d-flex flex-column" tabindex="0" role="button" aria-label="Quick view Hunza Valley">
+            <div class="package-card-img-wrap" style="height: 250px;">
+              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80" alt="Passu Cones & Hunza Valley">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt-fill me-1"></i> 2,500m &bull; Gilgit-Baltistan</span>
+              <span class="quick-view-pill"><i class="bi bi-eye me-1"></i> Quick View</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <div class="font-mono small text-pine fw-bold mb-1">APR – NOV &bull; 6–8 DAYS</div>
+                <h3 class="fw-bold mb-2">Hunza Valley</h3>
+                <p class="small text-muted mb-3">
+                  Cathedral peaks towering over the ancient Silk Road, turquoise Attabad Lake, Baltit Fort, and apricot orchards.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="small fw-bold text-dark"><i class="bi bi-star-fill text-warning me-1"></i> 4.98 (340+ Reviews)</span>
+                <a href="hunza.html" class="btn btn-pine btn-sm card-direct-link">Explore Valley &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Skardu & Baltistan -->
+        <div
+          class="col-lg-6 dest-card-col"
+          data-title="Skardu & Baltistan"
+          data-elevation="2,228m – 4,114m"
+          data-season="Jun – Sep"
+          data-duration="8 – 10 Days"
+          data-highlights="Deosai Plains, Shangrila Lower Kachura Lake, Shigar Fort, Katpana Cold Desert"
+          data-summary="Gateway to the eight-thousanders featuring Deosai National Park, heart-shaped Shangrila Lake, Shigar Fort, and Katpana Cold Desert."
+          data-categories="lakes,trekking,culture"
+          data-link="skardu.html"
+        >
+          <div class="clean-white-card dest-interactive-card h-100 d-flex flex-column" tabindex="0" role="button" aria-label="Quick view Skardu and Baltistan">
+            <div class="package-card-img-wrap" style="height: 250px;">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Skardu & Deosai Plains">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt-fill me-1"></i> 4,114m &bull; Baltistan</span>
+              <span class="quick-view-pill"><i class="bi bi-eye me-1"></i> Quick View</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <div class="font-mono small text-pine fw-bold mb-1">JUN – SEP &bull; 8–10 DAYS</div>
+                <h3 class="fw-bold mb-2">Skardu & Baltistan</h3>
+                <p class="small text-muted mb-3">
+                  The Land of Giants. Earth's second-highest alpine plateau at Deosai, Shangrila Resort, Shigar Fort, and Katpana dunes.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="small fw-bold text-dark"><i class="bi bi-star-fill text-warning me-1"></i> 4.96 (280+ Reviews)</span>
+                <a href="skardu.html" class="btn btn-pine btn-sm card-direct-link">Explore Valley &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Swat & Kalam -->
+        <div
+          class="col-lg-6 dest-card-col"
+          data-title="Swat & Kalam"
+          data-elevation="2,000m – 2,865m"
+          data-season="Year-Round (4 Seasons)"
+          data-duration="4 – 6 Days"
+          data-highlights="Mahodand Lake, Malam Jabba Ski Resort, Ushu Deodar Forest, Kalam Bazaar"
+          data-summary="The Switzerland of the East with glacial trout lakes, old-growth cedar forests, Malam Jabba ski slopes, and easy motorway access."
+          data-categories="lakes,family"
+          data-link="swat.html"
+        >
+          <div class="clean-white-card dest-interactive-card h-100 d-flex flex-column" tabindex="0" role="button" aria-label="Quick view Swat and Kalam">
+            <div class="package-card-img-wrap" style="height: 250px;">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Swat & Kalam Valley">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt-fill me-1"></i> 2,000m &bull; KPK</span>
+              <span class="quick-view-pill"><i class="bi bi-eye me-1"></i> Quick View</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <div class="font-mono small text-pine fw-bold mb-1">ALL 4 SEASONS &bull; 4–6 DAYS</div>
+                <h3 class="fw-bold mb-2">Swat & Kalam</h3>
+                <p class="small text-muted mb-3">
+                  The Switzerland of the East. Crystal alpine lakes at Mahodand, Ushu cedar forests, and Malam Jabba ski slopes.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="small fw-bold text-dark"><i class="bi bi-star-fill text-warning me-1"></i> 4.92 (310+ Reviews)</span>
+                <a href="swat.html" class="btn btn-pine btn-sm card-direct-link">Explore Valley &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Fairy Meadows & Nanga Parbat -->
+        <div
+          class="col-lg-6 dest-card-col"
+          data-title="Fairy Meadows & Nanga Parbat"
+          data-elevation="3,300m"
+          data-season="May – Oct"
+          data-duration="4 – 5 Days"
+          data-highlights="Raikot Cliffside Jeep Track, 3-Hr Pine Trail, Nanga Parbat (8,126m) Face, Beyal Camp"
+          data-summary="Cliffside 4x4 jeep track from Raikot Bridge and a 3-hour moderate pine trek to meadows beneath the 8,126m ice wall of Nanga Parbat."
+          data-categories="trekking"
+          data-link="fairy-meadows.html"
+        >
+          <div class="clean-white-card dest-interactive-card h-100 d-flex flex-column" tabindex="0" role="button" aria-label="Quick view Fairy Meadows">
+            <div class="package-card-img-wrap" style="height: 250px;">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Fairy Meadows & Nanga Parbat">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt-fill me-1"></i> 3,300m &bull; Diamer</span>
+              <span class="quick-view-pill"><i class="bi bi-eye me-1"></i> Quick View</span>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <div class="font-mono small text-pine fw-bold mb-1">MAY – OCT &bull; 4–5 DAYS</div>
+                <h3 class="fw-bold mb-2">Fairy Meadows & Nanga Parbat</h3>
+                <p class="small text-muted mb-3">
+                  Raikot jeep adventure and 3-hour pine forest trek to alpine meadows directly facing 8,126m Nanga Parbat.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="small fw-bold text-dark"><i class="bi bi-star-fill text-warning me-1"></i> 4.99 (410+ Reviews)</span>
+                <a href="fairy-meadows.html" class="btn btn-pine btn-sm card-direct-link">Explore Valley &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Chitral & Kalash -->
+        <div
+          class="col-lg-12 dest-card-col"
+          data-title="Chitral & Kalash"
+          data-elevation="1,500m – 3,700m"
+          data-season="May – Oct"
+          data-duration="6 – 8 Days"
+          data-highlights="Bumburet & Rumbur Kalash Valleys, Chilam Joshi Festival, Shandur Polo Pass, Tirich Mir"
+          data-summary="Ancient indigenous Kalash valleys, vibrant seasonal festivals, Shandur highest polo ground, and views of 7,708m Tirich Mir."
+          data-categories="culture,trekking,family"
+          data-link="chitral.html"
+        >
+          <div class="clean-white-card dest-interactive-card h-100 d-flex flex-column flex-md-row overflow-hidden" tabindex="0" role="button" aria-label="Quick view Chitral and Kalash">
+            <div class="package-card-img-wrap dest-wide-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="Chitral & Kalash Valleys">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt-fill me-1"></i> 3,700m &bull; Hindu Kush</span>
+              <span class="quick-view-pill"><i class="bi bi-eye me-1"></i> Quick View</span>
+            </div>
+            <div class="p-4 p-md-5 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <div class="font-mono small text-pine fw-bold mb-1">MAY – OCT &bull; 6–8 DAYS</div>
+                <h3 class="fw-bold mb-2">Chitral & Kalash Valleys</h3>
+                <p class="small text-muted mb-3">
+                  Living heritage of the ancient Kalash people in Bumburet and Rumbur, the world's highest polo ground at Shandur Pass, and the snow-crowned peak of Tirich Mir (7,708m).
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="small fw-bold text-dark"><i class="bi bi-star-fill text-warning me-1"></i> 4.95 (220+ Reviews)</span>
+                <a href="chitral.html" class="btn btn-pine btn-sm card-direct-link">Explore Valley &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick View Sticky Note Modal -->
+  <div id="dest-quickview-backdrop" class="sticky-note-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="sticky-note-card">
+      <div class="sticky-note-pin" aria-hidden="true"></div>
+      <button type="button" id="qv-close-btn" class="sticky-note-close" aria-label="Close quick view">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <div class="font-mono small fw-bold text-uppercase mb-1" style="color: #92400E !important;">
+        <i class="bi bi-pin-angle-fill me-1"></i> FIELD SNAPSHOT
+      </div>
+      <h3 id="qv-title" class="fw-bold mb-2" style="color: #0F172A !important;">Hunza Valley</h3>
+      <div id="qv-elevation" class="small fw-bold mb-3" style="color: #78350F !important;">
+        <i class="bi bi-geo-alt-fill text-danger me-1"></i> 2,500m
+      </div>
+
+      <p id="qv-summary" class="small mb-3" style="color: #1E293B !important;"></p>
+
+      <div class="sticky-note-specs p-3 rounded-3 mb-4 small">
+        <div class="mb-1"><strong>Best Season:</strong> <span id="qv-season"></span></div>
+        <div class="mb-1"><strong>Ideal Duration:</strong> <span id="qv-duration"></span></div>
+        <div><strong>Key Highlights:</strong> <span id="qv-highlights"></span></div>
+      </div>
+
+      <a id="qv-view-page-btn" href="hunza.html" class="btn btn-pine w-100 justify-content-center">
+        Open Full Valley Guide &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Clean High-Contrast Footer -->
+  <footer class="footer-clean">
+    <div class="container text-center text-md-start">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="fw-bold font-mono text-white mb-2">DEOSAI <span class="text-pine">EXPEDITIONS</span></h5>
+          <p class="small text-light text-opacity-75 mb-3">Licensed by the Department of Tourist Services, Government of Pakistan (Lic #PK-8842).</p>
+          <a href="contact.html" class="btn btn-sm btn-pine-outline">Contact Basecamp &rarr;</a>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading font-mono text-white">VALLEYS</h6>
+          <a href="hunza.html" class="footer-link">Hunza Valley</a>
+          <a href="skardu.html" class="footer-link">Skardu & Baltistan</a>
+          <a href="swat.html" class="footer-link">Swat & Kalam</a>
+          <a href="fairy-meadows.html" class="footer-link">Fairy Meadows</a>
+          <a href="chitral.html" class="footer-link">Chitral & Kalash</a>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading font-mono text-white">PLANNING</h6>
+          <a href="packages.html" class="footer-link">Tour Packages</a>
+          <a href="planner.html" class="footer-link">Custom Trip Planner</a>
+          <a href="seasonal.html" class="footer-link">Seasonal Guide</a>
+          <a href="tips.html" class="footer-link">Travel Tips & Safety</a>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-heading font-mono text-white">BASECAMP</h6>
+          <p class="small text-light text-opacity-75 mb-1"><i class="bi bi-geo-alt text-pine me-1"></i> Plot 44, Blue Area, Islamabad</p>
+          <p class="small text-light text-opacity-75 mb-0"><i class="bi bi-telephone text-pine me-1"></i> +92 (300) 000-0000</p>
+        </div>
+      </div>
+      <div class="pt-4 mt-5 border-top border-secondary border-opacity-25 small text-light text-opacity-50 text-center">
+        &copy; 2026 DEOSAI Expeditions (Pvt) Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/923000000000" target="_blank" class="whatsapp-floating-clean" aria-label="WhatsApp Us"><i class="bi bi-whatsapp"></i></a>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
