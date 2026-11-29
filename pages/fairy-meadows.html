@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fairy Meadows & Nanga Parbat | Trek Planner | DEOSAI Expeditions</title>
+  <meta name="description" content="Fairy Meadows & Nanga Parbat (8,126m): Raikot jeep track, 3-hour moderate trek, interactive packing checklist, camping options, and Trek Planner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="theme-fairymeadows">
+  <!-- Top Notice Strip -->
+  <div class="top-contact-strip d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <i class="bi bi-shield-check text-success me-1"></i> Govt. of Pakistan DTS License #PK-8842 &bull; Gilgit-Baltistan & KPK Operations Open
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-compass text-warning me-1"></i> Season 2026 Expeditions Ready</span>
+        <a href="tel:+923000000000"><i class="bi bi-telephone text-success me-1"></i> +92 (300) 000-0000</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-alpine sticky-top">
+    <div class="container">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="../index.html">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M5 6C5 4.89543 5.89543 4 7 4H18C25.732 4 32 10.268 32 18C32 25.732 25.732 32 18 32H7C5.89543 32 5 31.1046 5 30V6Z" stroke="#047857" stroke-width="2.5" fill="rgba(4, 120, 87, 0.08)"/>
+          <path d="M10 27L17 14L24 27" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17" cy="10" r="2.2" fill="#D97706"/>
+        </svg>
+        <div>
+          <span class="brand-title-alpine">DEOSAI</span>
+          <span class="brand-sub-alpine">EXPEDITIONS</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="../index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Destinations</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2" href="destinations.html"><i class="bi bi-map text-success me-2"></i>Destinations Overview</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item py-2" href="hunza.html"><i class="bi bi-pin-map text-primary me-2"></i>Hunza Valley</a></li>
+              <li><a class="dropdown-item py-2" href="skardu.html"><i class="bi bi-pin-map text-primary me-2"></i>Skardu & Baltistan</a></li>
+              <li><a class="dropdown-item py-2" href="swat.html"><i class="bi bi-pin-map text-primary me-2"></i>Swat & Kalam</a></li>
+              <li><a class="dropdown-item py-2 active" href="fairy-meadows.html"><i class="bi bi-pin-map text-primary me-2"></i>Fairy Meadows & Nanga Parbat</a></li>
+              <li><a class="dropdown-item py-2" href="chitral.html"><i class="bi bi-pin-map text-primary me-2"></i>Chitral & Kalash</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-alpine dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tour Packages</a>
+            <ul class="dropdown-menu shadow-lg border-0 rounded-3">
+              <li><a class="dropdown-item py-2" href="packages.html"><i class="bi bi-grid text-success me-2"></i>Tour Packages</a></li>
+              <li><a class="dropdown-item py-2" href="planner.html"><i class="bi bi-sliders text-info me-2"></i>Custom Trip Planner</a></li>
+              <li><a class="dropdown-item py-2" href="seasonal.html"><i class="bi bi-flower1 text-warning me-2"></i>Seasonal Guide</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="tips.html">Travel Tips</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-alpine" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="curr-switch-box">
+            <button class="curr-pill-btn active" id="curr-pkr">₨ PKR</button>
+            <button class="curr-pill-btn" id="curr-usd">$ USD</button>
+          </div>
+          <a href="planner.html" class="btn btn-pine d-none d-sm-inline-flex">Plan Trip &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="inner-page-header">
+    <div class="container position-relative z-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom mb-2">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="destinations.html">Destinations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Fairy Meadows</li>
+        </ol>
+      </nav>
+      <span class="badge bg-light bg-opacity-20 text-white font-mono small px-3 py-1 mb-2">
+        <i class="bi bi-triangle-fill text-warning me-1"></i> NANGA PARBAT (8,126M) &bull; DIAMER
+      </span>
+      <h1 class="display-4 fw-bold text-white mt-1">Fairy Meadows</h1>
+      <p class="lead text-light mb-0" style="max-width: 650px;">
+        In the direct shadow of Nanga Parbat—the world's ninth-highest peak. Ride the cliffside jeep track from Raikot Bridge and hike through pine forests to alpine meadows.
+      </p>
+    </div>
+  </header>
+
+  <!-- Telemetry Strip: Nanga Parbat, Raikot to Fairy Meadows, 3 hr trek Moderate -->
+  <div class="container">
+    <div class="telemetry-bar">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="telemetry-item">
+            <div class="telemetry-icon"><i class="bi bi-triangle"></i></div>
+            <div>
+              <div class="small text-muted font-mono">PEAK FACE</div>
+              <div class="fw-bold text-dark">Nanga Parbat (8,126m)</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="telemetry-item">
+            <div class="telemetry-icon"><i class="bi bi-truck-front"></i></div>
+            <div>
+              <div class="small text-muted font-mono">4X4 JEEP ROUTE</div>
+              <div class="fw-bold text-dark">Raikot to Fairy Meadows</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="telemetry-item">
+            <div class="telemetry-icon"><i class="bi bi-person-walking"></i></div>
+            <div>
+              <div class="small text-muted font-mono">TRAIL GRADE</div>
+              <div class="fw-bold text-dark">3 hr trek, Moderate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content: What to Pack + Camping Options + Vertical Prototype Trek Planner -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="row g-4 align-items-start">
+
+        <!-- Left Column: Trail Overview, What to Pack Checklist, Camping Options & Book the Trek -->
+        <div class="col-lg-7">
+          <div class="clean-white-card p-4 p-md-5 mb-4">
+            <div class="package-card-img-wrap rounded-4 mb-4" style="height: 290px;">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Fairy Meadows & Nanga Parbat">
+              <span class="badge-tag-amber"><i class="bi bi-geo-alt me-1"></i> 3,300m Alpine Base</span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge bg-success bg-opacity-10 text-pine border border-success border-opacity-25 px-3 py-2 font-mono">
+                <i class="bi bi-truck me-1"></i> Raikot to Fairy Meadows
+              </span>
+              <span class="badge bg-warning bg-opacity-15 text-dark border border-warning px-3 py-2 font-mono">
+                <i class="bi bi-compass me-1"></i> 3 hr trek, Moderate
+              </span>
+            </div>
+
+            <h3 class="fw-bold mb-2">The Nanga Parbat Base Approach</h3>
+            <p class="small text-muted mb-4">
+              Your adventure begins at Raikot Bridge on the Karakoram Highway, where local mountain drivers navigate the legendary 16 km cliffside track to Tato village, followed by a scenic 3-hour pine trail up to Fairy Meadows.
+            </p>
+
+            <!-- Interactive What to Pack Checklist -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="fw-bold mb-0"><i class="bi bi-backpack2 text-pine me-2"></i>What to Pack</h4>
+              <span id="pack-progress" class="font-mono small fw-bold text-pine">0 / 3 Packed</span>
+            </div>
+
+            <div id="fm-pack-list" class="mb-4">
+              <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
+                <i class="bi bi-square fs-5 text-pine pack-check-icon"></i>
+                <span>Warm Jacket (Down or Insulated Fleece for sub-zero nights)</span>
+              </div>
+              <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
+                <i class="bi bi-square fs-5 text-pine pack-check-icon"></i>
+                <span>Trek Shoes (High-grip ankle-support hiking boots)</span>
+              </div>
+              <div class="checklist-item" tabindex="0" role="checkbox" aria-checked="false">
+                <i class="bi bi-square fs-5 text-pine pack-check-icon"></i>
+                <span>ID copy (Original CNIC / Passport + 2 photocopies for Diamer checkpoints)</span>
+              </div>
+            </div>
+
+            <!-- Camping Options -->
+            <div class="p-4 rounded-4 mb-4" style="background: var(--bg-subtle); border: 1px solid var(--border-light);">
+              <h5 class="fw-bold mb-3"><i class="bi bi-house-door text-pine me-2"></i>Camping Options</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="p-3 bg-white rounded-3 border h-100">
+                    <div class="fw-bold text-dark mb-1">Alpine Wooden Huts</div>
+                    <p class="small text-muted mb-0">Cozy timber cabins with attached washrooms, warm bedding, and direct views of the Raikot Glacier.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-white rounded-3 border h-100">
+                    <div class="fw-bold text-dark mb-1">Meadow Dome Tents</div>
+                    <p class="small text-muted mb-0">Weatherproof 4-season camps pitched beside the pine treeline with bonfire dinners under the Milky Way.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a href="contact.html?tour=Fairy%20Meadows%20%26%20Nanga%20Parbat%20Trek" class="btn btn-pine w-100 justify-content-center py-3">
+              Book the Trek &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Vertical Prototype — Trek Planner (All 4 States) -->
+        <div class="col-lg-5">
+          <div class="clean-white-card p-4 p-md-5 sticky-lg-top" style="top: 95px;">
+            <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-3 py-1 mb-2">
+              <i class="bi bi-calendar2-check me-1"></i> SEASONAL TRAIL CHECKER
+            </span>
+            <h3 class="fw-bold mb-1">Trek Planner</h3>
+            <p class="small text-muted mb-4">
+              Select your intended travel month to check Raikot jeep track & Fairy Meadows trail conditions.
+            </p>
+
+            <!-- Month Dropdown -->
+            <div class="mb-3">
+              <label for="trek-month-select" class="form-label small fw-bold font-mono text-uppercase">Travel Month</label>
+              <select id="trek-month-select" class="form-select form-select-lg rounded-3" aria-label="Select Month">
+                <option value="">Select Month</option>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+            </div>
+
+            <!-- Check Trek Button -->
+            <button type="button" id="check-trek-btn" class="btn btn-pine w-100 justify-content-center py-2 mb-4">
+              <i class="bi bi-compass me-1"></i> Check Trek
+            </button>
+
+            <!-- STATE 1: Initial / Start Placeholder ("Result Shows Here") -->
+            <div id="trek-state-start" class="trek-result-placeholder text-center p-4 rounded-4">
+              <i class="bi bi-signpost-2 fs-3 text-muted d-block mb-2"></i>
+              <span class="font-mono small fw-bold text-muted">Result Shows Here</span>
+            </div>
+
+            <!-- STATE 3: Validation Error ("Please select a travel month") -->
+            <div id="trek-state-error" class="alert alert-danger rounded-4 d-none mb-0" role="alert">
+              <div class="d-flex align-items-center gap-2 fw-bold">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span>Please select a travel month</span>
+              </div>
+              <p class="small mb-0 mt-1">Choose a month from the dropdown above before checking trail status.</p>
+            </div>
+
+            <!-- STATE 2: Open / Ideal Conditions (e.g., July / May–Oct) -->
+            <div id="trek-state-open" class="trek-open-card p-4 rounded-4 d-none" aria-live="polite">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-success px-3 py-1 font-mono" id="trek-open-badge">OPEN</span>
+                <span class="font-mono small fw-bold text-pine" id="trek-open-month">July</span>
+              </div>
+              <h5 class="fw-bold mb-2 text-dark" id="trek-open-headline">Ideal Conditions</h5>
+              <ul class="list-unstyled small mb-3">
+                <li class="mb-1"><i class="bi bi-truck text-pine me-2"></i><strong>Route:</strong> Jeep + 3 hr trek</li>
+                <li class="mb-1"><i class="bi bi-speedometer2 text-pine me-2"></i><strong>Difficulty:</strong> Moderate</li>
+                <li id="trek-open-note"><i class="bi bi-sun text-warning me-2"></i>Clear Nanga Parbat views & open pine trails.</li>
+              </ul>
+              <a id="trek-open-book-btn" href="contact.html?tour=Fairy%20Meadows%20Trek%20(July)" class="btn btn-pine btn-sm w-100 justify-content-center">
+                Reserve July Dates &rarr;
+              </a>
+            </div>
+
+            <!-- STATE 4: Closed due to snow (Orange Sticky Note Card — e.g., January) -->
+            <div id="trek-state-closed" class="orange-sticky-note p-4 d-none" aria-live="polite">
+              <div class="sticky-note-pin" aria-hidden="true"></div>
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-danger font-mono px-2 py-1">CLOSED</span>
+                <span class="font-mono small fw-bold" style="color: #9A3412 !important;" id="trek-closed-month">January</span>
+              </div>
+              <h5 class="fw-bold mb-2" style="color: #7C2D12 !important;">
+                Trail closed due to snow
+              </h5>
+              <p class="small mb-3" style="color: #9A3412 !important;">
+                Heavy snowpack blocks the Raikot–Tato jeep track and alpine huts during <strong id="trek-closed-month-inline">January</strong>.
+              </p>
+              <div class="p-2 px-3 rounded-3 bg-white bg-opacity-75 border border-warning">
+                <div class="small fw-bold mb-2" style="color: #7C2D12 !important;">
+                  Try: Jun, Jul, Aug or Sep
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 font-mono quick-month-btn" data-month="June">Jun</button>
+                  <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 font-mono quick-month-btn" data-month="July">Jul</button>
+                  <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 font-mono quick-month-btn" data-month="August">Aug</button>
+                  <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 font-mono quick-month-btn" data-month="September">Sep</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean High-Contrast Footer -->
+  <footer class="footer-clean">
+    <div class="container text-center text-md-start">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="fw-bold font-mono text-white mb-2">DEOSAI <span class="text-pine">EXPEDITIONS</span></h5>
+          <p class="small text-light text-opacity-75 mb-3">Licensed by the Department of Tourist Services, Government of Pakistan (Lic #PK-8842).</p>
+          <a href="contact.html" class="btn btn-sm btn-pine-outline">Contact Basecamp &rarr;</a>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading font-mono text-white">VALLEYS</h6>
+          <a href="hunza.html" class="footer-link">Hunza Valley</a>
+          <a href="skardu.html" class="footer-link">Skardu & Baltistan</a>
+          <a href="swat.html" class="footer-link">Swat & Kalam</a>
+          <a href="fairy-meadows.html" class="footer-link">Fairy Meadows</a>
+          <a href="chitral.html" class="footer-link">Chitral & Kalash</a>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-heading font-mono text-white">PLANNING</h6>
+          <a href="packages.html" class="footer-link">Tour Packages</a>
+          <a href="planner.html" class="footer-link">Custom Trip Planner</a>
+          <a href="seasonal.html" class="footer-link">Seasonal Guide</a>
+          <a href="tips.html" class="footer-link">Travel Tips & Safety</a>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-heading font-mono text-white">BASECAMP</h6>
+          <p class="small text-light text-opacity-75 mb-1"><i class="bi bi-geo-alt text-pine me-1"></i> Plot 44, Blue Area, Islamabad</p>
+          <p class="small text-light text-opacity-75 mb-0"><i class="bi bi-telephone text-pine me-1"></i> +92 (300) 000-0000</p>
+        </div>
+      </div>
+      <div class="pt-4 mt-5 border-top border-secondary border-opacity-25 small text-light text-opacity-50 text-center">
+        &copy; 2026 DEOSAI Expeditions (Pvt) Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/923000000000" target="_blank" class="whatsapp-floating-clean" aria-label="WhatsApp Us"><i class="bi bi-whatsapp"></i></a>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
