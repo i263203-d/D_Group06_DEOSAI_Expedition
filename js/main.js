@@ -1,12 +1,13 @@
 /**
  * DEOSAI EXPEDITIONS - Master Interactive Engine
  * Featuring:
- * 1. GoWander Arched Curved Destination Carousel (Exact Reference Implementation)
+ * 1. GoWander Arched Curved Destination Carousel
  * 2. Background Crossfade & Headline Synchronization
  * 3. Dual-Currency Switcher (PKR ₨ ⇄ USD $)
  * 4. High-Contrast Trip Cost Calculator
  * 5. Destinations Live Filter & Quick View Sticky Note Popup
  * 6. Skardu Travel Modes, Swat Seasonal Tabs & Fairy Meadows Trek Planner
+ * 7. Interactive Traveler Reviews System (Filter, Helpful Votes, Star Rating & Modal)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -91,8 +92,6 @@ const TOTAL = DESTINATIONS.length;
 
 function initArchedHeroCarousel() {
   const cards = document.querySelectorAll('.curved-card');
-  const bgLayers = document.querySelectorAll('.hero-bg-layer');
-
   if (!cards.length) return;
 
   cards.forEach(card => {
@@ -532,7 +531,6 @@ function initDestinationFilter() {
 
   function applyFilters() {
     const rawQuery = searchInput.value;
-    // Edge case: normalize whitespace and case
     const query = rawQuery.trim().toLowerCase().replace(/\s+/g, ' ');
     clearBtn.classList.toggle('d-none', rawQuery.length === 0);
 
@@ -556,7 +554,6 @@ function initDestinationFilter() {
       if (isMatch) visibleCount++;
     });
 
-    // Edge case: responsive grid layout when 1 or odd number of cards remain
     cards.forEach((col) => {
       if (col.dataset.title === 'Chitral & Kalash') {
         col.classList.toggle('col-lg-12', visibleCount === 5 || visibleCount === 1);
@@ -564,7 +561,6 @@ function initDestinationFilter() {
       }
     });
 
-    // Update results text & empty state (States 1, 2, 3)
     if (visibleCount === 0) {
       emptyState.classList.remove('d-none');
       resultsCount.textContent = '0 results found';
@@ -603,7 +599,6 @@ function initDestinationFilter() {
     if (lastTriggerEl) lastTriggerEl.focus();
   }
 
-  // Search & Clear handlers
   searchInput.addEventListener('input', applyFilters);
 
   clearBtn.addEventListener('click', () => {
@@ -612,7 +607,6 @@ function initDestinationFilter() {
     applyFilters();
   });
 
-  // Category Chip handlers
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       chips.forEach((c) => c.classList.remove('active'));
@@ -622,7 +616,6 @@ function initDestinationFilter() {
     });
   });
 
-  // Empty State Reset & Quick Suggestions ("Try Hunza or Skardu")
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       searchInput.value = '';
@@ -641,7 +634,6 @@ function initDestinationFilter() {
     });
   });
 
-  // Card Click & Keyboard Activation (State 4: Quick View Sticky Note)
   cards.forEach((col) => {
     const card = col.querySelector('.dest-interactive-card');
     if (!card) return;
@@ -660,7 +652,6 @@ function initDestinationFilter() {
     });
   });
 
-  // Modal Close Handlers
   if (closeModalBtn) closeModalBtn.addEventListener('click', closeQuickView);
   if (modalBackdrop) {
     modalBackdrop.addEventListener('click', (e) => {
@@ -675,68 +666,213 @@ function initDestinationFilter() {
 }
 
 /* ==========================================================================
-   8. Review Form Logic
+   8. Interactive Traveler Reviews System (pages/reviews.html)
    ========================================================================== */
-function initReviewForm() {
-  const form = document.getElementById('review-form');
-  if (!form) return;
+const DEFAULT_REVIEWS = [
+  {
+    id: 'rev-1',
+    name: 'Zainab & Tariq Mahmood',
+    valley: 'Hunza Valley',
+    rating: 5,
+    comment: 'Our 7-day Hunza & Passu Cones expedition was seamless from Islamabad pickup to Khunjerab Pass. Our Prado driver knew every mountain turn and the boutique stays overlooking Rakaposhi were unforgettable.',
+    date: '2026-09-18T10:00:00.000Z',
+    helpful: 14
+  },
+  {
+    id: 'rev-2',
+    name: 'Daniel Henderson',
+    valley: 'Skardu & Baltistan',
+    rating: 5,
+    comment: 'Crossing Deosai Plains in a well-maintained 4x4 with a licensed local Balti guide was the highlight of my year. We spotted golden marmots near Sheosar Lake and stayed at Shigar Fort.',
+    date: '2026-08-29T14:30:00.000Z',
+    helpful: 11
+  },
+  {
+    id: 'rev-3',
+    name: 'Ayesha Siddiqui',
+    valley: 'Fairy Meadows',
+    rating: 5,
+    comment: 'The Raikot jeep transfer and 3-hour pine trail to Fairy Meadows were super well organized. Waking up to Nanga Parbat glowing at sunrise right outside our wooden cabin was surreal.',
+    date: '2026-07-12T09:15:00.000Z',
+    helpful: 9
+  },
+  {
+    id: 'rev-4',
+    name: 'Hamza & Family',
+    valley: 'Swat & Kalam',
+    rating: 4,
+    comment: 'Great family trip to Kalam, Ushu Forest, and Mahodand Lake. Clean hotel rooms, punctual driver, and fresh trout by the river. Highly recommend DEOSAI for stress-free family tours.',
+    date: '2026-06-21T16:45:00.000Z',
+    helpful: 6
+  }
+];
 
+let activeRatingFilter = 'all';
+
+function getStoredReviews() {
+  const saved = localStorage.getItem('deosai_reviews_v2');
+  if (!saved) {
+    localStorage.setItem('deosai_reviews_v2', JSON.stringify(DEFAULT_REVIEWS));
+    return [...DEFAULT_REVIEWS];
+  }
+  try {
+    return JSON.parse(saved);
+  } catch {
+    return [...DEFAULT_REVIEWS];
+  }
+}
+
+function initReviewForm() {
+  const container = document.getElementById('reviews-list');
+  if (!container) return;
+
+  const form = document.getElementById('review-form');
   const nameInput = document.getElementById('review-name');
+  const valleyInput = document.getElementById('review-valley');
   const ratingStars = document.querySelectorAll('#rating-stars .star');
+  const ratingLabel = document.getElementById('rating-label-text');
   const commentInput = document.getElementById('review-comment');
   const ratingError = document.getElementById('rating-error');
+  const filterChips = document.querySelectorAll('.review-filter-chip');
+  const openModalTriggers = document.querySelectorAll('[data-open-review-modal]');
+  const toastEl = document.getElementById('review-success-toast');
+
+  const STAR_LABELS = {
+    1: '1 Star — Needs Improvement',
+    2: '2 Stars — Fair',
+    3: '3 Stars — Good Experience',
+    4: '4 Stars — Great Expedition',
+    5: '5 Stars — Extraordinary Journey!'
+  };
 
   let selectedRating = 0;
 
-  ratingStars.forEach(star => {
-    star.addEventListener('click', () => {
-      selectedRating = parseInt(star.dataset.value, 10);
-      updateStars(selectedRating);
-      ratingError.style.display = 'none';
+  // Rating filter pills
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeRatingFilter = chip.dataset.ratingFilter || 'all';
+      renderReviews();
     });
   });
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    let valid = true;
+  // Star hover & click interactivity
+  ratingStars.forEach(star => {
+    const val = parseInt(star.dataset.value, 10);
 
-    if (!nameInput.value.trim()) {
-      nameInput.classList.add('is-invalid');
-      valid = false;
-    } else {
-      nameInput.classList.remove('is-invalid');
-    }
+    star.addEventListener('mouseenter', () => {
+      ratingStars.forEach(s => {
+        const sVal = parseInt(s.dataset.value, 10);
+        s.classList.toggle('hovered', sVal <= val);
+        s.textContent = sVal <= Math.max(val, selectedRating) ? '\u2605' : '\u2606';
+      });
+      if (ratingLabel) ratingLabel.textContent = STAR_LABELS[val] || '';
+    });
 
-    if (selectedRating === 0) {
-      ratingError.style.display = 'block';
-      valid = false;
-    }
+    star.addEventListener('mouseleave', () => {
+      ratingStars.forEach(s => s.classList.remove('hovered'));
+      updateStars(selectedRating);
+      if (ratingLabel) {
+        ratingLabel.textContent = selectedRating ? STAR_LABELS[selectedRating] : 'Tap a star to rate';
+      }
+    });
 
-    if (!commentInput.value.trim()) {
-      commentInput.classList.add('is-invalid');
-      valid = false;
-    } else {
-      commentInput.classList.remove('is-invalid');
-    }
+    star.addEventListener('click', () => {
+      selectedRating = val;
+      updateStars(selectedRating);
+      if (ratingLabel) ratingLabel.textContent = STAR_LABELS[selectedRating] || '';
+      if (ratingError) ratingError.style.display = 'none';
+    });
+  });
 
-    if (!valid) return;
+  // Open modal buttons (both top header & bottom CTA button after reviews list)
+  openModalTriggers.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modalEl = document.getElementById('addReviewModal');
+      if (modalEl && typeof bootstrap !== 'undefined') {
+        const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+        modalInstance.show();
+      }
+    });
+  });
 
-    const newReview = {
-      name: nameInput.value.trim(),
-      rating: selectedRating,
-      comment: commentInput.value.trim(),
-      date: new Date().toISOString()
-    };
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
 
-    saveReview(newReview);
-    renderReviews();
-    form.reset();
-    selectedRating = 0;
-    updateStars(0);
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add('is-invalid');
+        valid = false;
+      } else {
+        nameInput.classList.remove('is-invalid');
+      }
 
-    const modalEl = document.getElementById('addReviewModal');
-    const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-    modalInstance.hide();
+      if (selectedRating === 0) {
+        if (ratingError) ratingError.style.display = 'block';
+        valid = false;
+      }
+
+      if (!commentInput.value.trim()) {
+        commentInput.classList.add('is-invalid');
+        valid = false;
+      } else {
+        commentInput.classList.remove('is-invalid');
+      }
+
+      if (!valid) return;
+
+      const newReview = {
+        id: 'rev-' + Date.now(),
+        name: nameInput.value.trim(),
+        valley: valleyInput ? valleyInput.value : 'Northern Pakistan',
+        rating: selectedRating,
+        comment: commentInput.value.trim(),
+        date: new Date().toISOString(),
+        helpful: 1
+      };
+
+      const reviews = getStoredReviews();
+      reviews.unshift(newReview);
+      localStorage.setItem('deosai_reviews_v2', JSON.stringify(reviews));
+
+      activeRatingFilter = 'all';
+      filterChips.forEach(c => c.classList.toggle('active', c.dataset.ratingFilter === 'all'));
+      renderReviews();
+
+      form.reset();
+      selectedRating = 0;
+      updateStars(0);
+      if (ratingLabel) ratingLabel.textContent = 'Tap a star to rate';
+
+      const modalEl = document.getElementById('addReviewModal');
+      if (modalEl && typeof bootstrap !== 'undefined') {
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        if (modalInstance) modalInstance.hide();
+      }
+
+      if (toastEl) {
+        toastEl.classList.remove('d-none');
+        toastEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setTimeout(() => toastEl.classList.add('d-none'), 5000);
+      }
+    });
+  }
+
+  // Event delegation for "Helpful" vote buttons on review cards
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('.review-helpful-btn');
+    if (!btn) return;
+    const revId = btn.dataset.reviewId;
+    const reviews = getStoredReviews();
+    const target = reviews.find(r => r.id === revId);
+    if (!target || btn.classList.contains('voted')) return;
+
+    target.helpful = (target.helpful || 0) + 1;
+    localStorage.setItem('deosai_reviews_v2', JSON.stringify(reviews));
+    btn.classList.add('voted');
+    btn.innerHTML = `<i class="bi bi-hand-thumbs-up-fill"></i> Helpful (${target.helpful})`;
   });
 
   renderReviews();
@@ -746,46 +882,93 @@ function updateStars(rating) {
   const stars = document.querySelectorAll('#rating-stars .star');
   stars.forEach(star => {
     const val = parseInt(star.dataset.value, 10);
+    star.classList.toggle('active', val <= rating);
     star.textContent = val <= rating ? '\u2605' : '\u2606';
   });
 }
 
-function saveReview(review) {
-  const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
-  reviews.unshift(review);
-  localStorage.setItem('reviews', JSON.stringify(reviews));
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function renderReviews() {
   const container = document.getElementById('reviews-list');
   if (!container) return;
-  const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
 
-  if (reviews.length === 0) {
-    container.innerHTML = '<p class="text-center">No reviews yet. Be the first to share your experience!</p>';
+  const allReviews = getStoredReviews();
+  const totalCountEl = document.getElementById('reviews-total-count');
+  const avgScoreEl = document.getElementById('reviews-avg-score');
+
+  if (totalCountEl) {
+    totalCountEl.textContent = `${allReviews.length} Verified ${allReviews.length === 1 ? 'Review' : 'Reviews'}`;
+  }
+  if (avgScoreEl && allReviews.length > 0) {
+    const sum = allReviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+    avgScoreEl.textContent = (sum / allReviews.length).toFixed(2);
+  }
+
+  const filtered = allReviews.filter(r => {
+    if (activeRatingFilter === 'all') return true;
+    if (activeRatingFilter === '5') return Number(r.rating) === 5;
+    if (activeRatingFilter === '4') return Number(r.rating) === 4;
+    if (activeRatingFilter === '3') return Number(r.rating) <= 3;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="clean-white-card p-5 text-center">
+        <i class="bi bi-chat-square-text fs-2 text-muted d-block mb-2"></i>
+        <h5 class="fw-bold mb-1">No reviews in this star filter yet</h5>
+        <p class="small text-muted mb-0">Switch back to <strong>All Reviews</strong> or be the first to share your expedition story below!</p>
+      </div>`;
     return;
   }
 
-  const rows = reviews.map(r => {
-    const stars = '\u2605'.repeat(r.rating) + '\u2606'.repeat(5 - r.rating);
-    const date = new Date(r.date).toLocaleDateString();
+  const cardsHtml = filtered.map(r => {
+    const ratingNum = Math.min(5, Math.max(1, Number(r.rating) || 5));
+    const stars = '\u2605'.repeat(ratingNum) + '\u2606'.repeat(5 - ratingNum);
+    const dateStr = new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const safeName = escapeHTML(r.name);
+    const safeValley = escapeHTML(r.valley || 'Northern Pakistan');
+    const safeComment = escapeHTML(r.comment);
+    const helpfulCount = r.helpful || 0;
+
     return `
-      <div class="clean-white-card h-100 p-4 mb-4">
-        <div class="text-warning mb-2">${stars}</div>
-        <p class="small mb-2" style="color: var(--text-body);">${r.comment}</p>
-        <div class="d-flex align-items-center gap-3">
-          <div class="rounded-circle bg-success bg-opacity-25 d-flex align-items-center justify-content-center text-pine fw-bold" style="width: 44px; height: 44px;">
-            ${r.name.charAt(0).toUpperCase()}
-          </div>
+      <div class="col-md-6">
+        <div class="clean-white-card h-100 p-4 d-flex flex-column justify-content-between">
           <div>
-            <h6 class="mb-0 fw-bold">${r.name}</h6>
-            <span class="text-muted small">${date}</span>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="text-warning fs-5" aria-label="${ratingNum} out of 5 stars">${stars}</div>
+              <span class="badge bg-success bg-opacity-10 text-pine font-mono small px-2 py-1">
+                <i class="bi bi-geo-alt-fill me-1"></i>${safeValley}
+              </span>
+            </div>
+            <p class="small mb-3" style="color: var(--text-body);">${safeComment}</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle bg-success bg-opacity-25 d-flex align-items-center justify-content-center text-pine fw-bold" style="width: 42px; height: 42px; flex-shrink: 0;">
+                ${safeName.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">${safeName}</h6>
+                <span class="text-muted small"><i class="bi bi-patch-check-fill text-pine me-1"></i>Verified &bull; ${dateStr}</span>
+              </div>
+            </div>
+            <button type="button" class="review-helpful-btn" data-review-id="${escapeHTML(r.id)}">
+              <i class="bi bi-hand-thumbs-up"></i> Helpful (${helpfulCount})
+            </button>
           </div>
         </div>
       </div>`;
   }).join('');
 
-  container.innerHTML = `<div class="row g-4">${rows}</div>`;
+  container.innerHTML = `<div class="row g-4">${cardsHtml}</div>`;
 }
 
 /* ==========================================================================
@@ -921,14 +1104,12 @@ function initTrekPlanner() {
     const month = monthSelect.value;
     hideAllStates();
 
-    // State 3: Error (No month selected)
     if (!month) {
       stateError.classList.remove('d-none');
       monthSelect.focus();
       return;
     }
 
-    // State 2: Open (Peak Jun-Sep or Shoulder May/Oct)
     if (PEAK_OPEN.includes(month) || SHOULDER_OPEN.includes(month)) {
       const isPeak = PEAK_OPEN.includes(month);
       openMonthEl.textContent = month;
@@ -942,7 +1123,6 @@ function initTrekPlanner() {
       return;
     }
 
-    // State 4: Closed due to snow (Orange Sticky Note Card)
     closedMonthEl.textContent = month;
     closedMonthInlineEl.textContent = month;
     stateClosed.classList.remove('d-none');
@@ -950,7 +1130,6 @@ function initTrekPlanner() {
 
   checkBtn.addEventListener('click', evaluateTrekMonth);
 
-  // Quick month suggestion buttons inside the Orange Sticky Note ("Try: Jun, Jul, Aug or Sep")
   quickMonthBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       monthSelect.value = btn.dataset.month;

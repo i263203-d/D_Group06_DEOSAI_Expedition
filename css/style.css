@@ -1,6 +1,6 @@
 /* ==========================================================================
    DEOSAI EXPEDITIONS - High-Contrast Master Design System
-   WCAG AAA Compliant & Razor-Sharp Legibility Across All 15 Pages
+   WCAG AAA Compliant & Razor-Sharp Legibility Across All Pages
    ========================================================================== */
 
 :root {
@@ -704,7 +704,6 @@ body:not(.gowander-hero) .container .text-white-50 {
 /* ==========================================================================
    UNIQUE VALLEY THEME ACCENTS FOR DESTINATION PAGES
    ========================================================================== */
-/* Hunza Page Accent: Apricot Gold & Turquoise */
 body.theme-hunza .inner-page-header {
   background: linear-gradient(135deg, #78350F 0%, #064E3B 100%) !important;
 }
@@ -715,7 +714,6 @@ body.theme-hunza .btn-pine:hover {
   background: #92400E !important;
 }
 
-/* Skardu & Deosai Page Accent: Deep Sapphire & Sand Dune */
 body.theme-skardu .inner-page-header {
   background: linear-gradient(135deg, #1E3A8A 0%, #064E3B 100%) !important;
 }
@@ -726,7 +724,6 @@ body.theme-skardu .btn-pine:hover {
   background: #172554 !important;
 }
 
-/* Fairy Meadows Page Accent: Alpine Fir & Nanga Glacier */
 body.theme-fairymeadows .inner-page-header {
   background: linear-gradient(135deg, #14532D 0%, #0F172A 100%) !important;
 }
@@ -737,7 +734,6 @@ body.theme-fairymeadows .btn-pine:hover {
   background: #052E16 !important;
 }
 
-/* Swat Valley Page Accent: Emerald Meadow */
 body.theme-swat .inner-page-header {
   background: linear-gradient(135deg, #047857 0%, #064E3B 100%) !important;
 }
@@ -748,7 +744,6 @@ body.theme-swat .btn-pine:hover {
   background: #064E3B !important;
 }
 
-/* K2 Trekking Accent: Extreme Mountain Crimson */
 body.theme-k2 .inner-page-header {
   background: linear-gradient(135deg, #991B1B 0%, #0F172A 100%) !important;
 }
@@ -968,16 +963,95 @@ body.theme-k2 .telemetry-icon { background: rgba(153, 27, 27, 0.1); color: #991B
   color: #FFFFFF !important;
 }
 
-/* Review star rating */
+/* ==========================================================================
+   REVIEWS HUB: INTERACTIVE STAR PICKER, HELPFUL BUTTONS & BOTTOM CTA BANNER
+   ========================================================================== */
+#rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 #rating-stars .star {
   cursor: pointer;
-  font-size: 1.8rem;
-  color: #ffc107;
-  transition: color 0.2s;
+  font-size: 2rem;
+  color: #CBD5E1;
+  transition: transform 0.15s ease, color 0.15s ease;
+  user-select: none;
+  line-height: 1;
 }
+
 #rating-stars .star:hover,
-#rating-stars .star.active {
-  color: #ff9800;
+#rating-stars .star.active,
+#rating-stars .star.hovered {
+  color: #F59E0B;
+  transform: scale(1.15);
+}
+
+.review-helpful-btn {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.review-helpful-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #ECFDF5;
+}
+
+.review-helpful-btn.is-voted {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #047857;
+}
+
+.review-cta-banner {
+  background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 55%, #FFFBEB 100%);
+  border: 1.5px solid #A7F3D0;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-review-cta {
+  background: linear-gradient(135deg, #047857 0%, #065F46 100%) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.28);
+  transition: var(--transition-smooth);
+}
+
+.btn-review-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(4, 120, 87, 0.38);
+  color: #FFFFFF !important;
+}
+
+.review-toast-banner {
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #065F46;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  animation: fadeInBackdrop 0.25s ease;
 }
 
 /* ==========================================================================
