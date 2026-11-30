@@ -1,7 +1,7 @@
 # DEOSAI Expeditions
 
 ## Theme
-Theme #27: Car Rental
+Theme #24 : Northern Pakistan Tour Company 
 
 ## Links
 - Live Website: https://i263203-d.github.io/D_Group06_DEOSAI_Expedition/
