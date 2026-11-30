@@ -10,12 +10,12 @@ Theme # 24: Northern Pakistan Travel Agency
 ## Feature Table
 | Feature | Category | Page | Member |
 |---------|----------|------|--------|
-| Destination Search & Category Filter | Data & Display | `destinations.html` | [Your Name] |
-| Guest Review Form with Validation | Forms & Input | `destinations.html` | [Your Name] |
-| PKR / USD Currency Switcher & Saved Reviews (`localStorage`) | State & Memory | Global / `destinations.html` | [Your Name] |
-| Arched Hero Carousel & Destination Quick View Modal | Interaction | `index.html` / `destinations.html` | [Your Name] |
-| Live Trip Cost & Budget Estimator | Logic & Calculation | `index.html` | [Your Name] |
-| Responsive Navbar Hamburger Menu & High-Contrast Layout | Responsive & Accessible | Global (`index.html`, `destinations.html`, `hunza.html`) | [Your Name] |
+| Destination Search & Category Filter | Data & Display | `destinations.html` | Tousif |
+| Guest Review Form with Validation | Forms & Input | `destinations.html` | Tousif |
+| PKR / USD Currency Switcher & Saved Reviews (`localStorage`) | State & Memory | Global / `destinations.html` | Tousif|
+| Arched Hero Carousel & Destination Quick View Modal | Interaction | `index.html` / `destinations.html` | Tousif|
+| Live Trip Cost & Budget Estimator | Logic & Calculation | `index.html` | Tousif |
+| Responsive Navbar Hamburger Menu & High-Contrast Layout | Responsive & Accessible | Global (`index.html`, `destinations.html`, `hunza.html`) | [Tousif |
 
 ## Contribution Table
 | Name | Roll No | Pages Built | Features Built |
