@@ -20,4 +20,4 @@ Theme # 24: Northern Pakistan Travel Agency
 ## Contribution Table
 | Name | Roll No | Pages Built | Features Built |
 |------|---------|-------------|----------------|
-|Tousif  26i-3203| `index.html`, `destinations.html`, `hunza.html` | Destination Search & Filter, Guest Review Form, PKR/USD Currency State, Arched Hero Carousel, Quick View Modal, Trip Cost Estimator, Responsive Navigation |
+|Tousif |  26i-3203| `index.html`, `destinations.html`, `hunza.html` | Destination Search & Filter, Guest Review Form, PKR/USD Currency State, Arched Hero Carousel, Quick View Modal, Trip Cost Estimator, Responsive Navigation |
